@@ -2,7 +2,7 @@ import plugin from 'eslint-plugin-n'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/node'
+const NAMESPACE = 'what3vercode/node'
 
 export async function node(): Promise<FlatConfigRecord[]> {
   return [

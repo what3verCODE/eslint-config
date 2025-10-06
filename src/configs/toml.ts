@@ -5,7 +5,7 @@ import { interopDefault } from '../utils'
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/toml'
+const NAMESPACE = 'what3vercode/toml'
 export interface OptionsToml extends AllOptions {}
 
 export async function toml(

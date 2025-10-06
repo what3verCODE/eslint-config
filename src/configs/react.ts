@@ -15,7 +15,7 @@ const REACT_ROUTER_PACKAGES = [
   '@react-router/dev',
 ]
 
-const NAMESPACE = 'exbotanical/react'
+const NAMESPACE = 'what3vercode/react'
 
 export interface OptionsReact extends AllOptions, OptionsTypeScriptParser {}
 

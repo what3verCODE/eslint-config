@@ -5,7 +5,7 @@ import { interopDefault, mergeProcessors } from '../utils'
 import type { AllOptions, OptionsHasTypeScript } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/vue'
+const NAMESPACE = 'what3vercode/vue'
 
 export interface OptionsVue extends AllOptions, OptionsHasTypeScript {
   vueVersion?: 2 | 3

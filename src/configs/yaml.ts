@@ -5,7 +5,7 @@ import { interopDefault } from '../utils'
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/yaml'
+const NAMESPACE = 'what3vercode/yaml'
 
 export interface OptionsYaml extends AllOptions {}
 

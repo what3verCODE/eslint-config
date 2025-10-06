@@ -9,7 +9,7 @@ import {
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/markdown'
+const NAMESPACE = 'what3vercode/markdown'
 
 export interface OptionsMarkdown extends AllOptions {}
 

@@ -6,7 +6,7 @@ import { VAR_IGNORE_PATTERN } from '../common'
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/javascript'
+const NAMESPACE = 'what3vercode/javascript'
 
 export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
   FlatConfigRecord[]

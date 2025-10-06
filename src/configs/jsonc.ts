@@ -5,7 +5,7 @@ import { interopDefault } from '../utils'
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/jsonc'
+const NAMESPACE = 'what3vercode/jsonc'
 
 export interface OptionsJsonc extends AllOptions {}
 

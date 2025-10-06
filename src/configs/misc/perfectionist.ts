@@ -2,7 +2,7 @@ import pluginPerfectionist from 'eslint-plugin-perfectionist'
 
 import type { FlatConfigRecord } from '../../types'
 
-const NAMESPACE = 'exbotanical/misc/perfectionist'
+const NAMESPACE = 'what3vercode/misc/perfectionist'
 
 export async function perfectionist(): Promise<FlatConfigRecord[]> {
   return [

@@ -3,7 +3,7 @@ import { configs } from 'eslint-plugin-regexp'
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/regexpr'
+const NAMESPACE = 'what3vercode/regexpr'
 export interface OptionsRegExpr extends AllOptions {
   level?: 'error' | 'warn'
 }

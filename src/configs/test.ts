@@ -44,7 +44,7 @@ const PLUGIN_RUNNER_MAP = {
   ],
 } as const
 
-const NAMESPACE = 'exbotanical/test'
+const NAMESPACE = 'what3vercode/test'
 
 export interface OptionsTest extends AllOptions {
   /**

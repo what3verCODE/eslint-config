@@ -2,7 +2,7 @@ import pluginUnicorn from 'eslint-plugin-unicorn'
 
 import type { FlatConfigRecord } from '../../types'
 
-const NAMESPACE = 'exbotanical/misc/unicorn'
+const NAMESPACE = 'what3vercode/misc/unicorn'
 
 export async function unicorn(): Promise<FlatConfigRecord[]> {
   return [

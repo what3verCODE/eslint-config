@@ -12,7 +12,7 @@ export interface OptionsTypescript extends AllOptions, OptionsTypeScriptParser {
   typeAwareOverrides?: FlatConfigRecord['rules']
 }
 
-const NAMESPACE = 'exbotanical/typescript'
+const NAMESPACE = 'what3vercode/typescript'
 
 export async function typescript(
   options: OptionsTypescript = {},

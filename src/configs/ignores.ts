@@ -2,7 +2,7 @@ import { GLOB_EXCLUDES } from '../filepaths'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/ignores'
+const NAMESPACE = 'what3vercode/ignores'
 
 export async function ignores(files: string[] = []): Promise<FlatConfigRecord[]> {
   return [
