@@ -35,5 +35,6 @@ export default defineConfig({
   ],
   output: {
     cleanDistPath: true,
+    copy: ['src/typegen.d.ts'],
   },
 })
