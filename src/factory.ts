@@ -33,16 +33,16 @@ import type { Linter } from 'eslint'
 
 type LinterOptions = OptionsConfig
 
-export async function exbotanical(
+export async function defineConfig(
   {
     javascript: optionsJavascript,
     ignores: optionsIgnore,
-    jsonc: optionsJsonc = true,
-    markdown: optionsMarkdown = true,
-    toml: optionsToml = true,
-    yaml: optionsYaml = true,
-    test: optionsTest = true,
-    formatter = true,
+    jsonc: optionsJsonc,
+    markdown: optionsMarkdown,
+    toml: optionsToml,
+    yaml: optionsYaml,
+    test: optionsTest,
+    formatter,
     typescript: optionsTypescript = isPackageExists('typescript'),
     style: optionsStyle = STYLE_DEFAULTS,
     react: optionsReact,
@@ -62,8 +62,11 @@ export async function exbotanical(
     jsx(),
     node(),
     regexpr(),
-    test({ ...factoryConfig(optionsTest) }),
   ]
+
+  if (optionsTest) {
+    configs.push(test({ ...factoryConfig(optionsTest) }))
+  }
 
   if (optionsJsonc) {
     configs.push(
@@ -125,4 +128,3 @@ function factoryConfig<T>(options: T | boolean): T {
   return (typeof options === 'boolean' ? {} : options) as T
 }
 
-// TODO: @graphql-eslint/eslint-plugin

@@ -1,4 +1,4 @@
-export { exbotanical as default } from './factory'
+export { defineConfig as default } from './factory'
 
 export * from './filepaths'
 export * from './options'
