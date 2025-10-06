@@ -33,7 +33,8 @@ export async function typescript(
     'dot-notation': ['off'],
     'no-implied-eval': ['off'],
     'ts/await-thenable': ['error'],
-    'ts/dot-notation': ['error', { allowKeywords: true }],
+    // Conflict with strict ts rule "noPropertyAccessFromIndexSignature"
+    'ts/dot-notation': ['off'],
     'ts/no-floating-promises': ['error'],
     'ts/no-for-in-array': ['error'],
     'ts/no-implied-eval': ['error'],
@@ -102,10 +103,10 @@ export async function typescript(
       name: `${NAMESPACE}/rules`,
       files,
       rules: {
-        ...renameRules(plugin.configs['eslint-recommended'].overrides![0].rules!, {
+        ...renameRules(plugin.configs['eslint-recommended']!.overrides![0]!.rules!, {
           '@typescript-eslint': 'ts',
         }),
-        ...renameRules(plugin.configs.strict.rules!, {
+        ...renameRules(plugin.configs['strict']!.rules!, {
           '@typescript-eslint': 'ts',
         }),
         'no-dupe-class-members': ['off'],

@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises'
 
 import { flatConfigsToRulesDTS } from 'eslint-typegen/core'
-import defineConfig from 'src'
+
+import defineConfig from '../src'
 
 const configs = await defineConfig({
   markdown: true,

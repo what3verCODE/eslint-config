@@ -3,8 +3,8 @@
   "type": "module",
   "version": "1.0.0",
   "private": false,
-  "description": "Fork of Zito's eslint config",
-  "author": "Matthew Zito <exbotanical@protonmail.com> (https://github.com/exbotanical/)",
+  "description": "Fork of Matthew Zito's eslint config",
+  "author": "Aleksandr Nokhrin <nokhrin.alni@gmail.com> (https://github.com/what3vercode/)",
   "license": "MIT",
   "homepage": "https://github.com/what3vercode/eslint-config",
   "keywords": [
@@ -23,14 +23,14 @@
     "access": "public"
   },
   "scripts": {
-    "build": "npm run typegen && tsup --clean --dts",
+    "prebuild": "pnpm typegen",
+    "build": "rslib build",
     "lint": "eslint .",
-    "lint:fix": "npm run lint -- --fix",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
     "dev": "npx @eslint/config-inspector --config eslint.config.ts",
     "typegen": "tsx scripts/typegen.ts",
-    "prepack": "npm run build",
+    "prepack": "pnpm build",
     "prepare": "simple-git-hooks",
     "typecheck": "tsc --noEmit",
     "release": "bumpp && npm publish"
@@ -147,6 +147,8 @@
   },
   "devDependencies": {
     "@exbotanical/prettier-config": "^1.0.1",
+    "@rslib/core": "^0.15.0",
+    "@tsconfig/strictest": "^2.0.6",
     "@types/eslint-config-prettier": "^6.11.3",
     "@types/node": "^22.13.8",
     "bumpp": "^10.0.3",
@@ -154,7 +156,6 @@
     "lint-staged": "^15.4.3",
     "prettier": "^3.6.2",
     "simple-git-hooks": "^2.11.1",
-    "tsup": "^8.4.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
   },

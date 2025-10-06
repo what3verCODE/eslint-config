@@ -2,7 +2,7 @@ import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_VUE } from '../filepaths'
 import { interopDefault, mergeProcessors } from '../utils'
 
-import type { AllOptions, OptionsHasTypeScript } from '../options'
+import type { AllOptions, OptionsHasTypeScript, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
 const NAMESPACE = 'what3vercode/vue'
@@ -19,8 +19,10 @@ export async function vue(
     vueVersion = 3,
     graphql = false,
   }: OptionsVue,
-  { indent } = STYLE_DEFAULTS,
+  styleOptions: OptionsStyle,
 ): Promise<FlatConfigRecord[]> {
+  const { indent } = Object.assign(STYLE_DEFAULTS, styleOptions)
+
   const [pluginVue, parserVue, processorVueBlocks] = await Promise.all([
     interopDefault(import('eslint-plugin-vue')),
     interopDefault(import('vue-eslint-parser')),
@@ -116,7 +118,8 @@ export async function vue(
           },
         ],
         'vue/dot-location': ['error', 'property'],
-        'vue/dot-notation': ['error', { allowKeywords: true }],
+        // Conflict with strict ts rule "noPropertyAccessFromIndexSignature"
+        'vue/dot-notation': ['off'],
         'vue/eqeqeq': ['error', 'smart'],
         'vue/html-indent': ['error', indent],
         'vue/html-quotes': ['error', 'double'],

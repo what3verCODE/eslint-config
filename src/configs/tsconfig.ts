@@ -1,6 +1,7 @@
 import type { FlatConfigRecord } from '../types'
 
 const NAMESPACE = 'what3vercode/tsconfig'
+
 export async function tsconfig(): Promise<FlatConfigRecord[]> {
   return [
     {

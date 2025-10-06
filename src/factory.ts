@@ -48,7 +48,7 @@ export async function defineConfig(
     react: optionsReact,
     vue: optionsVue,
     graphql: optionsGraphql,
-    type,
+    type = 'app',
   }: LinterOptions,
   ...userConfigs: Awaitable<FlatConfigRecord | FlatConfigRecord[] | Linter.Config[]>[]
 ): Promise<FlatConfigRecord[]> {
@@ -72,10 +72,7 @@ export async function defineConfig(
     configs.push(
       packageJson(),
       tsconfig(),
-      jsonc({
-        ...factoryConfig(optionsJsonc),
-        ...optionsStyle,
-      }),
+      jsonc({ ...factoryConfig(optionsJsonc) }, optionsStyle),
     )
   }
 
@@ -92,7 +89,7 @@ export async function defineConfig(
   }
 
   if (optionsToml) {
-    configs.push(toml({ ...factoryConfig(optionsToml), ...optionsStyle }))
+    configs.push(toml({ ...factoryConfig(optionsToml) }, optionsStyle))
   }
 
   if (optionsTypescript) {
@@ -100,11 +97,11 @@ export async function defineConfig(
   }
 
   if (optionsVue) {
-    configs.push(vue({ ...factoryConfig(optionsVue), graphql: !!optionsGraphql }))
+    configs.push(vue({ ...factoryConfig(optionsVue), graphql: !!optionsGraphql }, {}))
   }
 
   if (optionsYaml) {
-    configs.push(yaml({ ...factoryConfig(optionsYaml), ...optionsStyle }))
+    configs.push(yaml({ ...factoryConfig(optionsYaml) }, optionsStyle))
   }
 
   if (formatter) {

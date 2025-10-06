@@ -122,7 +122,8 @@ export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
           },
         ],
         'default-case-last': ['error'],
-        'dot-notation': ['error', { allowKeywords: true }],
+        // Conflict with strict ts rule "noPropertyAccessFromIndexSignature"
+        'dot-notation': ['off'],
         'eqeqeq': ['error', 'smart'],
         'func-names': ['error', 'as-needed'],
         'accessor-pairs': [

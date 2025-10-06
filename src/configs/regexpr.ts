@@ -4,9 +4,11 @@ import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
 const NAMESPACE = 'what3vercode/regexpr'
+
 export interface OptionsRegExpr extends AllOptions {
   level?: 'error' | 'warn'
 }
+
 export async function regexpr({
   level = 'error',
   overrides = {},
