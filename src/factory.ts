@@ -127,4 +127,3 @@ function factoryConfig<T>(options: T | boolean): T {
   if (!options) return {} as T
   return (typeof options === 'boolean' ? {} : options) as T
 }
-

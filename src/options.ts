@@ -5,8 +5,7 @@ import type {
   OptionsTypescript,
   OptionsVue,
 } from './configs'
-import type { FlatConfigRecord } from './types'
-import type { ParserOptions } from '@typescript-eslint/parser'
+import type { FlatConfigRecord, ParserOptions } from './types'
 
 export interface OptionsOverrides {
   overrides?: FlatConfigRecord['rules']
@@ -103,7 +102,7 @@ export interface OptionsConfig extends OptionsProjectType {
 
   /**
    * Enables JSONC support.
-   * 
+   *
    * @default false
    */
   jsonc?: boolean | OptionsJsonc
@@ -152,21 +151,9 @@ export interface OptionsConfig extends OptionsProjectType {
    * Requires installing:
    * - @graphql-eslint/eslint-plugin
    * - eslint-processor-vue-blocks (only if graphql embedded in vue is enabled)
-   
    * @default false
    */
   graphql?: boolean | (OptionsOverrides & OptionsFiles)
-
-  /**
-   * Enables graphql linting.
-   *
-   * Requires installing:
-   * - @graphql-eslint/eslint-plugin
-   * - eslint-processor-vue-blocks (only if graphql embedded in vue is enabled)
-   
-   * @default false
-   */
-  jsx?: boolean
 }
 
 export interface OptionsStyle {

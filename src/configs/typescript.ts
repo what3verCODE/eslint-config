@@ -3,8 +3,7 @@ import { GLOB_TS, GLOB_TSX } from '../filepaths'
 import { interopDefault, renameRules } from '../utils'
 
 import type { AllOptions, OptionsTypeScriptParser } from '../options'
-import type { FlatConfigRecord } from '../types'
-import type { ParserOptions } from '@typescript-eslint/parser'
+import type { FlatConfigRecord, ParserOptions } from '../types'
 
 export interface OptionsTypescript extends AllOptions, OptionsTypeScriptParser {
   /**
@@ -85,7 +84,7 @@ export async function typescript(
               }
             : {}),
           ...parserOptions,
-        } as ParserOptions,
+        } satisfies ParserOptions,
       },
     }
   }
@@ -98,17 +97,14 @@ export async function typescript(
       },
     },
     makeParser(false, files),
-    ...(isTypeAware
-      ? [makeParser(true, filesTypeAware, ignoresTypeAware)]
-      : []),
+    ...(isTypeAware ? [makeParser(true, filesTypeAware, ignoresTypeAware)] : []),
     {
       name: `${NAMESPACE}/rules`,
       files,
       rules: {
-        ...renameRules(
-          plugin.configs['eslint-recommended'].overrides![0].rules!,
-          { '@typescript-eslint': 'ts' },
-        ),
+        ...renameRules(plugin.configs['eslint-recommended'].overrides![0].rules!, {
+          '@typescript-eslint': 'ts',
+        }),
         ...renameRules(plugin.configs.strict.rules!, {
           '@typescript-eslint': 'ts',
         }),
@@ -116,10 +112,7 @@ export async function typescript(
         'no-redeclare': ['off'],
         'no-use-before-define': ['off'],
         'no-useless-constructor': ['off'],
-        'ts/ban-ts-comment': [
-          'error',
-          { 'ts-expect-error': 'allow-with-description' },
-        ],
+        'ts/ban-ts-comment': ['error', { 'ts-expect-error': 'allow-with-description' }],
         'ts/consistent-type-definitions': ['error', 'interface'],
         'ts/consistent-type-imports': [
           'error',
