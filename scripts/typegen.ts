@@ -14,6 +14,9 @@ const configs = await defineConfig({
   toml: true,
   test: true,
   graphql: true,
+  formatter: {
+    type: 'plugin',
+  },
 })
 const configNames = configs.map(({ name }) => name).filter(Boolean) as string[]
 

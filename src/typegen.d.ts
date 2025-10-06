@@ -1559,6 +1559,10 @@ Backward pagination arguments
    */
   'perfectionist/sort-variable-declarations'?: Linter.RuleEntry<PerfectionistSortVariableDeclarations>
   /**
+   * @see https://github.com/prettier/eslint-plugin-prettier#options
+   */
+  'prettier/prettier'?: Linter.RuleEntry<PrettierPrettier>
+  /**
    * Disallow `children` in void DOM elements.
    * @see https://eslint-react.xyz/docs/rules/dom-no-void-elements-with-children
    */
@@ -9693,6 +9697,17 @@ type PerfectionistSortVariableDeclarations = []|[{
     commentAbove?: string
   })[]
 }]
+// ----- prettier/prettier -----
+type PrettierPrettier = []|[{
+  [k: string]: unknown | undefined
+}]|[{
+  [k: string]: unknown | undefined
+}, {
+  usePrettierrc?: boolean
+  fileInfoOptions?: {
+    [k: string]: unknown | undefined
+  }
+}]
 // ----- react-dom/no-unknown-property -----
 type ReactDomNoUnknownProperty = []|[{
   ignore?: string[]
@@ -12805,4 +12820,4 @@ type YamlSpacedComment = []|[("always" | "never")]|[("always" | "never"), {
   markers?: string[]
 }]
 // Names of all the configs
-export type ConfigNames = 'what3vercode/misc/perfectionist/setup' | 'what3vercode/misc/unicorn/rules' | 'what3vercode/comments/rules' | 'what3vercode/imports/rules' | 'what3vercode/javascript/setup' | 'what3vercode/javascript/rules' | 'what3vercode/jsdoc/rules' | 'what3vercode/jsx/setup' | 'what3vercode/node/rules' | 'what3vercode/regexpr/rules' | 'what3vercode/test/setup' | 'what3vercode/test/rules' | 'what3vercode/package.json/rules' | 'what3vercode/tsconfig/rules' | 'what3vercode/jsonc/setup' | 'what3vercode/jsonc/rules' | 'what3vercode/markdown/setup' | 'what3vercode/markdown/processor' | 'what3vercode/markdown/parser' | 'what3vercode/markdown/disables' | 'what3vercode/react/setup' | 'what3vercode/react/rules' | 'what3vercode/toml/setup' | 'what3vercode/toml/rules' | 'what3vercode/typescript/setup' | 'what3vercode/typescript/parser' | 'what3vercode/typescript/rules' | 'what3vercode/vue/setup' | 'what3vercode/vue/rules' | 'what3vercode/yaml/setup' | 'what3vercode/yaml/rules' | 'what3vercode/disables/scripts' | 'what3vercode/disables/dts' | 'what3vercode/disables/cjs' | 'what3vercode/disables/config-files' | 'what3vercode/ignores'
+export type ConfigNames = 'what3vercode/misc/perfectionist/setup' | 'what3vercode/misc/unicorn/rules' | 'what3vercode/comments/rules' | 'what3vercode/imports/rules' | 'what3vercode/javascript/setup' | 'what3vercode/javascript/rules' | 'what3vercode/jsdoc/rules' | 'what3vercode/jsx/setup' | 'what3vercode/node/rules' | 'what3vercode/regexpr/rules' | 'what3vercode/test/setup' | 'what3vercode/test/rules' | 'what3vercode/package.json/rules' | 'what3vercode/tsconfig/rules' | 'what3vercode/jsonc/setup' | 'what3vercode/jsonc/rules' | 'what3vercode/markdown/setup' | 'what3vercode/markdown/processor' | 'what3vercode/markdown/parser' | 'what3vercode/markdown/disables' | 'what3vercode/react/setup' | 'what3vercode/react/rules' | 'what3vercode/toml/setup' | 'what3vercode/toml/rules' | 'what3vercode/typescript/setup' | 'what3vercode/typescript/parser' | 'what3vercode/typescript/rules' | 'what3vercode/vue/setup' | 'what3vercode/vue/rules' | 'what3vercode/yaml/setup' | 'what3vercode/yaml/rules' | 'eslint-plugin-prettier/recommended' | 'what3vercode/disables/scripts' | 'what3vercode/disables/dts' | 'what3vercode/disables/cjs' | 'what3vercode/disables/config-files' | 'what3vercode/ignores'
