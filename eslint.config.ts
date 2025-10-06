@@ -17,5 +17,5 @@ export default defineConfig({
   toml: true,
   graphql: true,
   formatter: true,
-  ignores: ['**/*.d.ts', '**/fixtures'],
+  ignores: ['**/*.d.ts'],
 })

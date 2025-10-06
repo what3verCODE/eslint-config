@@ -30,9 +30,6 @@
     "prettier:fix": "prettier . --write",
     "dev": "npx @eslint/config-inspector --config eslint.config.ts",
     "typegen": "tsx scripts/typegen.ts",
-    "pretest": "npm run build",
-    "test": "vitest --run",
-    "test:dev": "vitest",
     "prepack": "npm run build",
     "prepare": "simple-git-hooks",
     "typecheck": "tsc --noEmit",
@@ -159,8 +156,7 @@
     "simple-git-hooks": "^2.11.1",
     "tsup": "^8.4.0",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.2",
-    "vitest": "^3.0.7"
+    "typescript": "^5.8.2"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
