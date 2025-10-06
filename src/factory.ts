@@ -42,7 +42,7 @@ export async function defineConfig(
     toml: optionsToml,
     yaml: optionsYaml,
     test: optionsTest,
-    formatter,
+    formatter: optionsFormatter,
     typescript: optionsTypescript = isPackageExists('typescript'),
     style: optionsStyle = STYLE_DEFAULTS,
     react: optionsReact,
@@ -104,8 +104,8 @@ export async function defineConfig(
     configs.push(yaml({ ...factoryConfig(optionsYaml) }, optionsStyle))
   }
 
-  if (formatter) {
-    configs.push(prettier())
+  if (optionsFormatter) {
+    configs.push(prettier({ ...factoryConfig(optionsFormatter) }))
   }
 
   configs.push(disables(), ignores(optionsIgnore))

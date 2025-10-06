@@ -4,6 +4,7 @@ import { interopDefault, mergeProcessors } from '../utils'
 
 import type { AllOptions, OptionsHasTypeScript, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
+import type { Linter } from 'eslint'
 
 const NAMESPACE = 'what3vercode/vue'
 
@@ -23,11 +24,27 @@ export async function vue(
 ): Promise<FlatConfigRecord[]> {
   const { indent } = Object.assign(STYLE_DEFAULTS, styleOptions)
 
-  const [pluginVue, parserVue, processorVueBlocks] = await Promise.all([
+  const [pluginVue, parserVue] = await Promise.all([
     interopDefault(import('eslint-plugin-vue')),
     interopDefault(import('vue-eslint-parser')),
-    interopDefault(import('eslint-processor-vue-blocks')),
   ] as const)
+
+  let processor: Linter.Processor = pluginVue.processors['.vue']
+
+  if (graphql) {
+    const processorVueBlocks = await interopDefault(import('eslint-processor-vue-blocks'))
+
+    processor = mergeProcessors([
+      pluginVue.processors['.vue'],
+      processorVueBlocks({
+        blocks: {
+          script: true,
+          scriptSetup: true,
+          customBlocks: true,
+        },
+      }),
+    ])
+  }
 
   return [
     {
@@ -70,19 +87,7 @@ export async function vue(
           sourceType: 'module',
         },
       },
-      processor:
-        graphql === false
-          ? pluginVue.processors['.vue']
-          : mergeProcessors([
-              pluginVue.processors['.vue'],
-              processorVueBlocks({
-                blocks: {
-                  script: true,
-                  scriptSetup: true,
-                  customBlocks: true,
-                },
-              }),
-            ]),
+      processor,
       rules: {
         ...pluginVue.configs.base.rules,
 

@@ -16,6 +16,8 @@ export default defineConfig({
   yaml: true,
   toml: true,
   graphql: true,
-  formatter: true,
+  formatter: {
+    type: 'plugin',
+  },
   ignores: ['**/*.d.ts'],
 })
