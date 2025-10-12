@@ -36,7 +36,7 @@
     "prebuild": "pnpm typegen && prettier src/typegen.d.ts --write",
     "build": "rslib build",
     "lint": "eslint .",
-    "format": "prettier . --check",
+    "formatting": "prettier . --check",
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm build",
     "release": "bumpp && npm publish"

@@ -40,7 +40,7 @@ jobs:
         run: pnpm run lint
 
       - name: Format check
-        run: pnpm run format
+        run: pnpm run formatting
 
       - name: Typecheck
         run: pnpm run typecheck

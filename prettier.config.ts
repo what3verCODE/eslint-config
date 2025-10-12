@@ -1,3 +1,13 @@
-import exbotanical from '@exbotanical/prettier-config'
+import type { Options } from 'prettier'
 
-export default exbotanical({})
+export default {
+  useTabs: false,
+  singleQuote: true,
+  quoteProps: 'consistent',
+  trailingComma: 'all',
+  arrowParens: 'avoid',
+  semi: false,
+  printWidth: 90,
+  bracketSpacing: true,
+  endOfLine: 'lf',
+} satisfies Options
