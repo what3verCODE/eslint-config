@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises'
 
 import { flatConfigsToRulesDTS } from 'eslint-typegen/core'
-import exbotanical from 'src'
+
+import exbotanical from '../src'
 
 const configs = await exbotanical({
   markdown: true,
@@ -14,7 +15,8 @@ const configs = await exbotanical({
   test: true,
   graphql: true,
 })
-const configNames = configs.map(({ name }) => name).filter(Boolean) as string[]
+
+const configNames = configs.map(({ name }) => name).filter(Boolean)
 
 let dts = await flatConfigsToRulesDTS(configs, {
   includeAugmentation: false,
