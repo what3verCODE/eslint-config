@@ -21111,13 +21111,13 @@ type YamlSpacedComment =
     ]
 // Names of all the configs
 export type ConfigNames =
-  | '@what3vercode/eslint-config/misc/perfectionist/setup'
-  | '@what3vercode/eslint-config/misc/unicorn/rules'
-  | '@what3vercode/eslint-config/comments/rules'
-  | '@what3vercode/eslint-config/imports/rules'
+  | '@what3vercode/eslint-config/perfectionist/setup'
+  | '@what3vercode/eslint-config/unicorn/setup'
+  | '@what3vercode/eslint-config/comments/setup'
+  | '@what3vercode/eslint-config/imports/setup'
   | '@what3vercode/eslint-config/javascript/setup'
   | '@what3vercode/eslint-config/javascript/rules'
-  | '@what3vercode/eslint-config/jsdoc/rules'
+  | '@what3vercode/eslint-config/jsdoc/setup'
   | '@what3vercode/eslint-config/jsx/setup'
   | '@what3vercode/eslint-config/node/rules'
   | '@what3vercode/eslint-config/regexpr/rules'
@@ -21144,6 +21144,7 @@ export type ConfigNames =
   | '@what3vercode/eslint-config/vue/rules'
   | '@what3vercode/eslint-config/yaml/setup'
   | '@what3vercode/eslint-config/yaml/rules'
+  | '@what3vercode/eslint-config/prettier/config/rules'
   | '@what3vercode/eslint-config/disables/scripts'
   | '@what3vercode/eslint-config/disables/dts'
   | '@what3vercode/eslint-config/disables/cjs'

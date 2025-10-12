@@ -15,7 +15,9 @@ export default defineConfig({
   toml: true,
   test: true,
   graphql: true,
-  formatter: true,
+  formatter: {
+    type: 'plugin',
+  },
   type: 'app',
   ignores: ['**/*.d.ts', '**/fixtures'],
 })
