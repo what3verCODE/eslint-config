@@ -33,7 +33,7 @@
     "prepare": "simple-git-hooks",
     "dev": "npx @eslint/config-inspector --config eslint.config.ts",
     "typegen": "tsx scripts/typegen.ts",
-    "prebuild": "pnpm typegen",
+    "prebuild": "pnpm typegen && prettier src/typegen.d.ts --write",
     "build": "rslib build",
     "lint": "eslint .",
     "format": "prettier . --check",
