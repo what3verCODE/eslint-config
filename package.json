@@ -36,8 +36,7 @@
     "prebuild": "pnpm typegen",
     "build": "rslib build",
     "lint": "eslint .",
-    "format": "prettier . --write",
-    "format:check": "prettier . --check",
+    "format": "prettier . --check",
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm build",
     "release": "bumpp && npm publish"
@@ -168,6 +167,9 @@
     "pre-commit": "npx lint-staged"
   },
   "lint-staged": {
-    "*": "eslint --fix"
+    "*": [
+      "eslint . --fix",
+      "prettier . --write"
+    ]
   }
 }
