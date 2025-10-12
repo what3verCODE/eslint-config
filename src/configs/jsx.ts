@@ -1,8 +1,9 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { GLOB_JSX, GLOB_TSX } from '../filepaths'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/jsx'
+const NAMESPACE = `${NAMESPACE_PREFIX}/jsx`
 
 export async function jsx(): Promise<FlatConfigRecord[]> {
   return [

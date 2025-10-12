@@ -1,5 +1,6 @@
 import { isPackageExists } from 'local-pkg'
 
+import { NAMESPACE_PREFIX } from '../common'
 import { GLOB_SRC, GLOB_TS, GLOB_TSX } from '../filepaths'
 import { interopDefault } from '../utils'
 
@@ -15,7 +16,7 @@ const REACT_ROUTER_PACKAGES = [
   '@react-router/dev',
 ]
 
-const NAMESPACE = 'exbotanical/react'
+const NAMESPACE = `${NAMESPACE_PREFIX}/react`
 
 export interface OptionsReact extends AllOptions, OptionsTypeScriptParser {}
 

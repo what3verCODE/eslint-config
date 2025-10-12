@@ -1,6 +1,8 @@
+import { NAMESPACE_PREFIX } from '../common'
+
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/package.json'
+const NAMESPACE = `${NAMESPACE_PREFIX}/package.json`
 
 export async function packageJson(): Promise<FlatConfigRecord[]> {
   return [

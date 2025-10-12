@@ -1,14 +1,16 @@
 // @ts-expect-error -- no types
 import plugin from '@eslint-community/eslint-plugin-eslint-comments'
 
+import { NAMESPACE_PREFIX } from '../common'
+
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/comments'
+const NAMESPACE = `${NAMESPACE_PREFIX}/comments`
 
 export async function comments(): Promise<FlatConfigRecord[]> {
   return [
     {
-      name: `${NAMESPACE}/rules`,
+      name: `${NAMESPACE}/setup`,
       plugins: {
         comments: plugin,
       },

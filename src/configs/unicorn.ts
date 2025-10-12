@@ -1,13 +1,15 @@
 import pluginUnicorn from 'eslint-plugin-unicorn'
 
-import type { FlatConfigRecord } from '../../types'
+import { NAMESPACE_PREFIX } from '../common'
 
-const NAMESPACE = 'exbotanical/misc/unicorn'
+import type { FlatConfigRecord } from '../types'
+
+const NAMESPACE = `${NAMESPACE_PREFIX}/unicorn`
 
 export async function unicorn(): Promise<FlatConfigRecord[]> {
   return [
     {
-      name: `${NAMESPACE}/rules`,
+      name: `${NAMESPACE}/setup`,
       plugins: {
         unicorn: pluginUnicorn,
       },

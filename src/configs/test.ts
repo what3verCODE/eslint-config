@@ -1,3 +1,4 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { GLOB_TESTS } from '../filepaths'
 import { interopDefault } from '../utils'
 
@@ -41,7 +42,7 @@ const PLUGIN_RUNNER_MAP = {
   ],
 } as const
 
-const NAMESPACE = 'exbotanical/test'
+const NAMESPACE = `${NAMESPACE_PREFIX}/test`
 
 export interface OptionsTest extends AllOptions {
   /**
@@ -95,7 +96,7 @@ export async function test({
     })
   }
 
-  return [
+  const configs: FlatConfigRecord[] = [
     {
       name: `${NAMESPACE}/setup`,
       plugins: {
@@ -108,26 +109,32 @@ export async function test({
         },
       },
     },
-    runner === 'jest'
-      ? {
-          name: `${NAMESPACE}/jest`,
-          ...(cypress && typeof cypress !== 'boolean'
-            ? { ignores: [...(cypress.files ?? [])] }
-            : {}),
-          ...pluginRunner.configs['flat/recommended'],
-          rules: {
-            ...pluginRunner.configs['flat/recommended'].rules,
-          },
-        }
-      : {},
-
-    {
-      name: `${NAMESPACE}/rules`,
-      files,
-      rules: {
-        ...overrides,
-      },
-    },
-    ...extraConfigs,
   ]
+
+  if (runner === 'jest') {
+    configs.push({
+      name: `${NAMESPACE}/jest`,
+      ...(cypress && typeof cypress !== 'boolean'
+        ? { ignores: [...(cypress.files ?? [])] }
+        : {}),
+      ...pluginRunner.configs['flat/recommended'],
+      rules: {
+        ...pluginRunner.configs['flat/recommended'].rules,
+      },
+    })
+  }
+
+  configs.push({
+    name: `${NAMESPACE}/rules`,
+    files,
+    rules: {
+      ...overrides,
+    },
+  })
+
+  if (extraConfigs.length > 0) {
+    configs.push(...extraConfigs)
+  }
+
+  return configs
 }

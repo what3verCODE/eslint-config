@@ -1,17 +1,21 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_TOML } from '../filepaths'
 import { interopDefault } from '../utils'
 
-import type { AllOptions } from '../options'
+import type { AllOptions, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/toml'
+const NAMESPACE = `${NAMESPACE_PREFIX}/toml`
+
 export interface OptionsToml extends AllOptions {}
 
 export async function toml(
   { files = [GLOB_TOML], overrides = {} }: OptionsToml = {},
-  { indent } = STYLE_DEFAULTS,
+  optionsStyle: OptionsStyle = {},
 ): Promise<FlatConfigRecord[]> {
+  const { indent } = { ...STYLE_DEFAULTS, ...optionsStyle }
+
   const [plugin, parser] = await Promise.all([
     interopDefault(import('eslint-plugin-toml')),
     interopDefault(import('toml-eslint-parser')),

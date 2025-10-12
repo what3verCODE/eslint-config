@@ -1,4 +1,4 @@
-import { IS_TYPESCRIPT } from './common'
+import { IS_PRETTIER, IS_TYPESCRIPT } from './common'
 import {
   comments,
   disables,
@@ -32,16 +32,16 @@ import type { Linter } from 'eslint'
 
 type LinterOptions = OptionsConfig
 
-export async function exbotanical(
+export async function defineConfig(
   {
     javascript: optionsJavascript,
     ignores: optionsIgnore,
-    jsonc: optionsJsonc = true,
-    markdown: optionsMarkdown = true,
-    toml: optionsToml = true,
-    yaml: optionsYaml = true,
-    test: optionsTest = true,
-    formatter = true,
+    jsonc: optionsJsonc,
+    markdown: optionsMarkdown,
+    toml: optionsToml,
+    yaml: optionsYaml,
+    test: optionsTest,
+    formatter = IS_PRETTIER,
     typescript: optionsTypescript = IS_TYPESCRIPT,
     style: optionsStyle = STYLE_DEFAULTS,
     react: optionsReact,
@@ -56,12 +56,11 @@ export async function exbotanical(
     unicorn(),
     comments(),
     imports(),
-    javascript({ ...optionsJavascript, type }),
+    javascript({ ...factoryConfig(optionsJavascript), type }),
     jsdoc(),
     jsx(),
     node(),
     regexpr(),
-    test({ ...factoryConfig(optionsTest) }),
   ]
 
   if (optionsJsonc) {
@@ -73,6 +72,10 @@ export async function exbotanical(
         ...optionsStyle,
       }),
     )
+  }
+
+  if (optionsTest) {
+    configs.push(test({ ...factoryConfig(optionsTest) }))
   }
 
   if (optionsMarkdown) {
@@ -88,7 +91,7 @@ export async function exbotanical(
   }
 
   if (optionsToml) {
-    configs.push(toml({ ...factoryConfig(optionsToml), ...optionsStyle }))
+    configs.push(toml({ ...factoryConfig(optionsToml) }, optionsStyle))
   }
 
   if (optionsTypescript) {
@@ -96,11 +99,13 @@ export async function exbotanical(
   }
 
   if (optionsVue) {
-    configs.push(vue({ ...factoryConfig(optionsVue), graphql: !!optionsGraphql }))
+    configs.push(
+      vue({ ...factoryConfig(optionsVue), graphql: !!optionsGraphql }, optionsStyle),
+    )
   }
 
   if (optionsYaml) {
-    configs.push(yaml({ ...factoryConfig(optionsYaml), ...optionsStyle }))
+    configs.push(yaml({ ...factoryConfig(optionsYaml) }, optionsStyle))
   }
 
   if (formatter) {
@@ -123,5 +128,3 @@ function factoryConfig<T>(options: T | boolean): T {
   if (!options) return {} as T
   return (typeof options === 'boolean' ? {} : options) as T
 }
-
-// TODO: @graphql-eslint/eslint-plugin

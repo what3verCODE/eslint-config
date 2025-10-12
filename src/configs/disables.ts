@@ -1,8 +1,9 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { GLOB_SRC, GLOB_SRC_EXT } from '../filepaths'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/disables'
+const NAMESPACE = `${NAMESPACE_PREFIX}/disables`
 
 export async function disables(): Promise<FlatConfigRecord[]> {
   return [

@@ -1,6 +1,9 @@
+import { NAMESPACE_PREFIX } from '../common'
+
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/tsconfig'
+const NAMESPACE = `${NAMESPACE_PREFIX}/tsconfig`
+
 export async function tsconfig(): Promise<FlatConfigRecord[]> {
   return [
     {
