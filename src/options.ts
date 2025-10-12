@@ -150,7 +150,6 @@ export interface OptionsConfig extends OptionsProjectType {
    * Requires installing:
    * - @graphql-eslint/eslint-plugin
    * - eslint-processor-vue-blocks (only if graphql embedded in vue is enabled)
-   
    * @default false
    */
   graphql?: boolean | (OptionsOverrides & OptionsFiles)

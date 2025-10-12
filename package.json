@@ -30,14 +30,15 @@
     "access": "public"
   },
   "scripts": {
-    "prebuild": "pnpm typegen",
-    "build": "rslib build",
-    "lint": "eslint .",
+    "prepare": "simple-git-hooks",
     "dev": "npx @eslint/config-inspector --config eslint.config.ts",
     "typegen": "tsx scripts/typegen.ts",
-    "prepack": "pnpm build",
-    "prepare": "simple-git-hooks",
+    "prebuild": "pnpm typegen && prettier src/typegen.d.ts --write",
+    "build": "rslib build",
+    "lint": "eslint .",
+    "formatting": "prettier . --check",
     "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build",
     "release": "bumpp && npm publish"
   },
   "peerDependencies": {
@@ -157,6 +158,7 @@
     "eslint": "^9.21.0",
     "jiti": "^2.4.2",
     "lint-staged": "^15.4.3",
+    "prettier": "^3.6.2",
     "simple-git-hooks": "^2.11.1",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
@@ -165,6 +167,9 @@
     "pre-commit": "npx lint-staged"
   },
   "lint-staged": {
-    "*": "eslint --fix"
+    "*": [
+      "eslint . --fix",
+      "prettier . --write"
+    ]
   }
 }
