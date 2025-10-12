@@ -1,7 +1,7 @@
 import pluginUnusedImports from 'eslint-plugin-unused-imports'
 import globals from 'globals'
 
-import { VAR_IGNORE_PATTERN } from '../common'
+import { IS_TYPESCRIPT, VAR_IGNORE_PATTERN } from '../common'
 
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
@@ -125,7 +125,7 @@ export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
           },
         ],
         'default-case-last': ['error'],
-        'dot-notation': ['error', { allowKeywords: true }],
+        'dot-notation': [IS_TYPESCRIPT ? 'off' : 'error', { allowKeywords: true }],
         'eqeqeq': ['error', 'smart'],
         'func-names': ['error', 'as-needed'],
         'accessor-pairs': [

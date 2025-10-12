@@ -90,6 +90,9 @@ export async function typescript(
     }
   }
 
+  const tsRecommendedRules = plugin.configs['eslint-recommended']?.overrides?.at(0)?.rules ?? {}
+  const tsStrictRules = plugin.configs['strict']?.rules ?? {}
+
   return [
     {
       name: `${NAMESPACE}/setup`,
@@ -106,10 +109,10 @@ export async function typescript(
       files,
       rules: {
         ...renameRules(
-          plugin.configs['eslint-recommended'].overrides![0].rules!,
+          tsRecommendedRules,
           { '@typescript-eslint': 'ts' },
         ),
-        ...renameRules(plugin.configs.strict.rules!, {
+        ...renameRules(tsStrictRules, {
           '@typescript-eslint': 'ts',
         }),
         'no-dupe-class-members': ['off'],

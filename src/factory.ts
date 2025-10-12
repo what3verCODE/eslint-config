@@ -1,5 +1,4 @@
-import { isPackageExists } from 'local-pkg'
-
+import { IS_TYPESCRIPT } from './common'
 import {
   comments,
   disables,
@@ -43,12 +42,12 @@ export async function exbotanical(
     yaml: optionsYaml = true,
     test: optionsTest = true,
     formatter = true,
-    typescript: optionsTypescript = isPackageExists('typescript'),
+    typescript: optionsTypescript = IS_TYPESCRIPT,
     style: optionsStyle = STYLE_DEFAULTS,
     react: optionsReact,
     vue: optionsVue,
     graphql: optionsGraphql,
-    type,
+    type = 'app',
   }: LinterOptions,
   ...userConfigs: Awaitable<FlatConfigRecord | FlatConfigRecord[] | Linter.Config[]>[]
 ): Promise<FlatConfigRecord[]> {

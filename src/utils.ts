@@ -78,8 +78,12 @@ export function mergeProcessors(
       cache.delete(filename)
       let index = 0
       return processors.flatMap((processor, index_) => {
-        const msgs = messages.slice(index, index + counts[index_])
-        index += counts[index_]
+        const countsValue = counts[index_] ?? 0
+
+        const msgs = messages.slice(index, index + countsValue)
+
+        index += countsValue
+
         return processor.postprocess?.(msgs, filename) || []
       })
     },
@@ -94,7 +98,7 @@ export const processorPassThrough: Linter.Processor = {
     return [text]
   },
   postprocess(messages) {
-    return messages[0]
+    return messages.at(0) ?? []
   },
 }
 
