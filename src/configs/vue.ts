@@ -1,3 +1,4 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_VUE } from '../filepaths'
 import { interopDefault, mergeProcessors } from '../utils'
@@ -5,12 +6,13 @@ import { interopDefault, mergeProcessors } from '../utils'
 import type { AllOptions, OptionsHasTypeScript, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/vue'
+const NAMESPACE = `${NAMESPACE_PREFIX}/vue`
 
 export interface OptionsVue extends AllOptions, OptionsHasTypeScript {
   vueVersion?: 2 | 3
   graphql?: boolean
 }
+
 export async function vue(
   {
     files = [GLOB_VUE],

@@ -1,4 +1,4 @@
-import { VAR_IGNORE_PATTERN } from '../common'
+import { NAMESPACE_PREFIX, VAR_IGNORE_PATTERN } from '../common'
 import { GLOB_TS, GLOB_TSX } from '../filepaths'
 import { interopDefault, renameRules } from '../utils'
 
@@ -6,14 +6,14 @@ import type { AllOptions, OptionsTypeScriptParser } from '../options'
 import type { FlatConfigRecord } from '../types'
 import type { ParserOptions } from '@typescript-eslint/parser'
 
+const NAMESPACE = `${NAMESPACE_PREFIX}/typescript`
+
 export interface OptionsTypescript extends AllOptions, OptionsTypeScriptParser {
   /**
    * Overrides type aware rules.
    */
   typeAwareOverrides?: FlatConfigRecord['rules']
 }
-
-const NAMESPACE = 'exbotanical/typescript'
 
 export async function typescript(
   options: OptionsTypescript = {},

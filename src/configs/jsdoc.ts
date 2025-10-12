@@ -1,13 +1,14 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { interopDefault } from '../utils'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/jsdoc'
+const NAMESPACE = `${NAMESPACE_PREFIX}/jsdoc`
 
 export async function jsdoc(): Promise<FlatConfigRecord[]> {
   return [
     {
-      name: `${NAMESPACE}/rules`,
+      name: `${NAMESPACE}/setup`,
       plugins: {
         jsdoc: await interopDefault(import('eslint-plugin-jsdoc')),
       },

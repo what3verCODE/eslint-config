@@ -2,9 +2,9 @@ import fs from 'node:fs/promises'
 
 import { flatConfigsToRulesDTS } from 'eslint-typegen/core'
 
-import exbotanical from '../src'
+import { defineConfig } from '../src'
 
-const configs = await exbotanical({
+const configs = await defineConfig({
   markdown: true,
   jsonc: true,
   react: true,

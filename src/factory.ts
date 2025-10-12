@@ -1,4 +1,4 @@
-import { IS_TYPESCRIPT } from './common'
+import { IS_PRETTIER, IS_TYPESCRIPT } from './common'
 import {
   comments,
   disables,
@@ -32,7 +32,7 @@ import type { Linter } from 'eslint'
 
 type LinterOptions = OptionsConfig
 
-export async function exbotanical(
+export async function defineConfig(
   {
     javascript: optionsJavascript,
     ignores: optionsIgnore,
@@ -41,7 +41,7 @@ export async function exbotanical(
     toml: optionsToml,
     yaml: optionsYaml,
     test: optionsTest,
-    formatter = true,
+    formatter = IS_PRETTIER,
     typescript: optionsTypescript = IS_TYPESCRIPT,
     style: optionsStyle = STYLE_DEFAULTS,
     react: optionsReact,

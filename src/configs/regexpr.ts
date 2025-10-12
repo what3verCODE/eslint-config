@@ -1,9 +1,12 @@
 import { configs } from 'eslint-plugin-regexp'
 
+import { NAMESPACE_PREFIX } from '../common'
+
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/regexpr'
+const NAMESPACE = `${NAMESPACE_PREFIX}/regexpr`
+
 export interface OptionsRegExpr extends AllOptions {
   level?: 'error' | 'warn'
 }

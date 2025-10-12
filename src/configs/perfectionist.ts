@@ -1,8 +1,10 @@
 import pluginPerfectionist from 'eslint-plugin-perfectionist'
 
-import type { FlatConfigRecord } from '../../types'
+import { NAMESPACE_PREFIX } from '../common'
 
-const NAMESPACE = 'exbotanical/misc/perfectionist'
+import type { FlatConfigRecord } from '../types'
+
+const NAMESPACE = `${NAMESPACE_PREFIX}/perfectionist`
 
 export async function perfectionist(): Promise<FlatConfigRecord[]> {
   return [

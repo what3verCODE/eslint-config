@@ -1,6 +1,6 @@
-import exbotanical from './src'
+import { defineConfig } from './src'
 
-export default exbotanical({
+export default defineConfig({
   markdown: true,
   jsonc: true,
   react: true,

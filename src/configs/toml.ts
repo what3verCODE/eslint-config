@@ -1,3 +1,4 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_TOML } from '../filepaths'
 import { interopDefault } from '../utils'
@@ -5,7 +6,8 @@ import { interopDefault } from '../utils'
 import type { AllOptions, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/toml'
+const NAMESPACE = `${NAMESPACE_PREFIX}/toml`
+
 export interface OptionsToml extends AllOptions {}
 
 export async function toml(

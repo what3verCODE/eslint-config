@@ -1,13 +1,15 @@
 import plugin from 'eslint-plugin-import'
 
+import { NAMESPACE_PREFIX } from '../common'
+
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/imports'
+const NAMESPACE = `${NAMESPACE_PREFIX}/imports`
 
 export async function imports(): Promise<FlatConfigRecord[]> {
   return [
     {
-      name: `${NAMESPACE}/rules`,
+      name: `${NAMESPACE}/setup`,
       plugins: {
         import: plugin as any,
       },

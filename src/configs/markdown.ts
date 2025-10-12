@@ -1,3 +1,4 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { GLOB_MARKDOWN, GLOB_MARKDOWN_CODE } from '../filepaths'
 import {
   interopDefault,
@@ -9,7 +10,7 @@ import {
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/markdown'
+const NAMESPACE = `${NAMESPACE_PREFIX}/markdown`
 
 export interface OptionsMarkdown extends AllOptions {}
 

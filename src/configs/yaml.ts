@@ -1,3 +1,4 @@
+import { NAMESPACE_PREFIX } from '../common'
 import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_YAML } from '../filepaths'
 import { interopDefault } from '../utils'
@@ -5,7 +6,7 @@ import { interopDefault } from '../utils'
 import type { AllOptions, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/yaml'
+const NAMESPACE = `${NAMESPACE_PREFIX}/yaml`
 
 export interface OptionsYaml extends AllOptions {}
 
