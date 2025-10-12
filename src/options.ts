@@ -1,5 +1,6 @@
 import type {
   OptionsJsonc,
+  OptionsPrettier,
   OptionsTest,
   OptionsToml,
   OptionsTypescript,
@@ -142,7 +143,7 @@ export interface OptionsConfig extends OptionsProjectType {
    *
    * @default true
    */
-  formatter?: boolean
+  formatter?: boolean | OptionsPrettier
 
   /**
    * Enables graphql linting.
