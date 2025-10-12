@@ -9,7 +9,7 @@ import {
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/markdown'
+const NAMESPACE = 'what3vercode/markdown'
 
 export interface OptionsMarkdown extends AllOptions {}
 
@@ -30,10 +30,7 @@ export async function markdown({
       ignores: ['**/*.md/*.md'],
       // `eslint-plugin-markdown` only creates virtual files for code blocks,
       // but not the markdown file itself (we use passthrough for this).
-      processor: mergeProcessors([
-        markdown.processors!.markdown,
-        processorPassThrough,
-      ]),
+      processor: mergeProcessors([markdown.processors!.markdown, processorPassThrough]),
     },
     {
       name: `${NAMESPACE}/parser`,

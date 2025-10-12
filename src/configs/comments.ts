@@ -3,7 +3,7 @@ import plugin from '@eslint-community/eslint-plugin-eslint-comments'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/comments'
+const NAMESPACE = 'what3vercode/comments'
 
 export async function comments(): Promise<FlatConfigRecord[]> {
   return [

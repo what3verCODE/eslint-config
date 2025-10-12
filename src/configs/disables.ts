@@ -2,18 +2,13 @@ import { GLOB_SRC, GLOB_SRC_EXT } from '../filepaths'
 
 import type { FlatConfigRecord } from '../types'
 
-
-const NAMESPACE = 'exbotanical/disables'
+const NAMESPACE = 'what3vercode/disables'
 
 export async function disables(): Promise<FlatConfigRecord[]> {
   return [
     {
       name: `${NAMESPACE}/scripts`,
-      files: [
-        `**/scripts/${GLOB_SRC}`,
-        '**/bin/**/*',
-        `**/bin.${GLOB_SRC_EXT}`,
-      ],
+      files: [`**/scripts/${GLOB_SRC}`, '**/bin/**/*', `**/bin.${GLOB_SRC_EXT}`],
       rules: {
         'no-console': 'off',
         'ts/explicit-function-return-type': 'off',

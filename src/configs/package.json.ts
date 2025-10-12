@@ -1,6 +1,6 @@
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/package.json'
+const NAMESPACE = 'what3vercode/package.json'
 
 export async function packageJson(): Promise<FlatConfigRecord[]> {
   return [
@@ -68,8 +68,7 @@ export async function packageJson(): Promise<FlatConfigRecord[]> {
           },
           {
             order: { type: 'asc' },
-            pathPattern:
-              '^(?:dev|peer|optional|bundled)?[Dd]ependencies(Meta)?$',
+            pathPattern: '^(?:dev|peer|optional|bundled)?[Dd]ependencies(Meta)?$',
           },
           {
             order: { type: 'asc' },

@@ -6,7 +6,7 @@ import { VAR_IGNORE_PATTERN } from '../common'
 import type { AllOptions } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/javascript'
+const NAMESPACE = 'what3vercode/javascript'
 
 export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
   FlatConfigRecord[]
@@ -110,10 +110,7 @@ export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
         'no-useless-assignment': ['error'],
         'no-useless-backreference': ['error'],
         'require-atomic-updates': ['error'],
-        'use-isnan': [
-          'error',
-          { enforceForIndexOf: true, enforceForSwitchCase: true },
-        ],
+        'use-isnan': ['error', { enforceForIndexOf: true, enforceForSwitchCase: true }],
         'valid-typeof': ['error', { requireStringLiterals: true }],
         'class-methods-use-this': ['warn'],
         'consistent-return': ['error'],
@@ -125,7 +122,8 @@ export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
           },
         ],
         'default-case-last': ['error'],
-        'dot-notation': ['error', { allowKeywords: true }],
+        // Conflict with strict ts rule "noPropertyAccessFromIndexSignature"
+        'dot-notation': ['off'],
         'eqeqeq': ['error', 'smart'],
         'func-names': ['error', 'as-needed'],
         'accessor-pairs': [
@@ -150,10 +148,7 @@ export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
         ],
         'grouped-accessor-pairs': ['error', 'getBeforeSet'],
         'max-params': ['warn', { max: 5 }],
-        'new-cap': [
-          'error',
-          { capIsNew: false, newIsCap: true, properties: true },
-        ],
+        'new-cap': ['error', { capIsNew: false, newIsCap: true, properties: true }],
         'no-alert': ['error'],
         'no-array-constructor': ['error'],
         'no-caller': ['error'],
@@ -190,8 +185,7 @@ export async function javascript({ overrides = {} }: AllOptions = {}): Promise<
         'no-restricted-properties': [
           'error',
           {
-            message:
-              'Use `Object.getPrototypeOf` or `Object.setPrototypeOf` instead.',
+            message: 'Use `Object.getPrototypeOf` or `Object.setPrototypeOf` instead.',
             property: '__proto__',
           },
           {

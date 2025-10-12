@@ -1,4 +1,4 @@
-# @exbotanical/eslint-config
+# @what3vercode/eslint-config
 
 Extensible eslint configurations for the punctilious developer.
 

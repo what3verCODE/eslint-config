@@ -2,7 +2,7 @@ import pluginPerfectionist from 'eslint-plugin-perfectionist'
 
 import type { FlatConfigRecord } from '../../types'
 
-const NAMESPACE = 'exbotanical/misc/perfectionist'
+const NAMESPACE = 'what3vercode/misc/perfectionist'
 
 export async function perfectionist(): Promise<FlatConfigRecord[]> {
   return [
@@ -12,10 +12,7 @@ export async function perfectionist(): Promise<FlatConfigRecord[]> {
         perfectionist: pluginPerfectionist,
       },
       rules: {
-        'perfectionist/sort-exports': [
-          'error',
-          { order: 'asc', type: 'natural' },
-        ],
+        'perfectionist/sort-exports': ['error', { order: 'asc', type: 'natural' }],
         // 'perfectionist/sort-imports': [
         //   'error',
         //   {
@@ -36,10 +33,7 @@ export async function perfectionist(): Promise<FlatConfigRecord[]> {
         //     type: 'natural',
         //   },
         // ],
-        'perfectionist/sort-named-exports': [
-          'error',
-          { order: 'asc', type: 'natural' },
-        ],
+        'perfectionist/sort-named-exports': ['error', { order: 'asc', type: 'natural' }],
         // 'perfectionist/sort-named-imports': [
         //   'error',
         //   { order: 'asc', type: 'natural' },

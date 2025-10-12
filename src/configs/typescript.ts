@@ -3,8 +3,7 @@ import { GLOB_TS, GLOB_TSX } from '../filepaths'
 import { interopDefault, renameRules } from '../utils'
 
 import type { AllOptions, OptionsTypeScriptParser } from '../options'
-import type { FlatConfigRecord } from '../types'
-import type { ParserOptions } from '@typescript-eslint/parser'
+import type { FlatConfigRecord, ParserOptions } from '../types'
 
 export interface OptionsTypescript extends AllOptions, OptionsTypeScriptParser {
   /**
@@ -13,7 +12,7 @@ export interface OptionsTypescript extends AllOptions, OptionsTypeScriptParser {
   typeAwareOverrides?: FlatConfigRecord['rules']
 }
 
-const NAMESPACE = 'exbotanical/typescript'
+const NAMESPACE = 'what3vercode/typescript'
 
 export async function typescript(
   options: OptionsTypescript = {},
@@ -34,7 +33,8 @@ export async function typescript(
     'dot-notation': ['off'],
     'no-implied-eval': ['off'],
     'ts/await-thenable': ['error'],
-    'ts/dot-notation': ['error', { allowKeywords: true }],
+    // Conflict with strict ts rule "noPropertyAccessFromIndexSignature"
+    'ts/dot-notation': ['off'],
     'ts/no-floating-promises': ['error'],
     'ts/no-for-in-array': ['error'],
     'ts/no-implied-eval': ['error'],
@@ -85,7 +85,7 @@ export async function typescript(
               }
             : {}),
           ...parserOptions,
-        } as ParserOptions,
+        } satisfies ParserOptions,
       },
     }
   }
@@ -98,28 +98,22 @@ export async function typescript(
       },
     },
     makeParser(false, files),
-    ...(isTypeAware
-      ? [makeParser(true, filesTypeAware, ignoresTypeAware)]
-      : []),
+    ...(isTypeAware ? [makeParser(true, filesTypeAware, ignoresTypeAware)] : []),
     {
       name: `${NAMESPACE}/rules`,
       files,
       rules: {
-        ...renameRules(
-          plugin.configs['eslint-recommended'].overrides![0].rules!,
-          { '@typescript-eslint': 'ts' },
-        ),
-        ...renameRules(plugin.configs.strict.rules!, {
+        ...renameRules(plugin.configs['eslint-recommended']!.overrides![0]!.rules!, {
+          '@typescript-eslint': 'ts',
+        }),
+        ...renameRules(plugin.configs['strict']!.rules!, {
           '@typescript-eslint': 'ts',
         }),
         'no-dupe-class-members': ['off'],
         'no-redeclare': ['off'],
         'no-use-before-define': ['off'],
         'no-useless-constructor': ['off'],
-        'ts/ban-ts-comment': [
-          'error',
-          { 'ts-expect-error': 'allow-with-description' },
-        ],
+        'ts/ban-ts-comment': ['error', { 'ts-expect-error': 'allow-with-description' }],
         'ts/consistent-type-definitions': ['error', 'interface'],
         'ts/consistent-type-imports': [
           'error',

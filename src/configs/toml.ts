@@ -2,15 +2,16 @@ import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_TOML } from '../filepaths'
 import { interopDefault } from '../utils'
 
-import type { AllOptions } from '../options'
+import type { AllOptions, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/toml'
+const NAMESPACE = 'what3vercode/toml'
+
 export interface OptionsToml extends AllOptions {}
 
 export async function toml(
-  { files = [GLOB_TOML], overrides = {} }: OptionsToml = {},
-  { indent } = STYLE_DEFAULTS,
+  { files = [GLOB_TOML], overrides = {} }: OptionsToml,
+  { indent = STYLE_DEFAULTS.indent }: OptionsStyle,
 ): Promise<FlatConfigRecord[]> {
   const [plugin, parser] = await Promise.all([
     interopDefault(import('eslint-plugin-toml')),

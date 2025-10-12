@@ -2,8 +2,7 @@ import { interopDefault } from '../utils'
 
 import type { FlatConfigRecord } from '../types'
 
-
-const NAMESPACE = 'exbotanical/jsdoc'
+const NAMESPACE = 'what3vercode/jsdoc'
 
 export async function jsdoc(): Promise<FlatConfigRecord[]> {
   return [

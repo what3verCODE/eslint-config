@@ -1,9 +1,8 @@
-// @ts-expect-error -- no types
 import plugin from 'eslint-plugin-import'
 
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/imports'
+const NAMESPACE = 'what3vercode/imports'
 
 export async function imports(): Promise<FlatConfigRecord[]> {
   return [

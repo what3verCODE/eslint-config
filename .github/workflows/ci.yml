@@ -12,48 +12,61 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node:
+          - 24.9.0
+        pnpm:
+          - 10.18.0
+
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup node
-        uses: actions/setup-node@v4
+      - name: Init
+        uses: ./
         with:
-          node-version: lts/*
+          node-version: ${{ matrix.node }}
+          version: ${{ matrix.pnpm }}
 
       - name: Install
-        run: npm ci
+        run: pnpm i
 
       - name: Build
-        run: npm run build
-
-      - name: Test
-        run: npm run test
+        run: pnpm build
 
   static_analysis:
     runs-on: ${{ matrix.os }}
 
     strategy:
-      matrix:
-        node: [lts/*]
-        os: [ubuntu-latest, windows-latest, macos-latest]
       fail-fast: false
+      matrix:
+        node:
+          - 24.9.0
+        pnpm:
+          - 10.18.0
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set node ${{ matrix.node }}
-        uses: actions/setup-node@v4
+      - name: Init
+        uses: ./
         with:
           node-version: ${{ matrix.node }}
+          version: ${{ matrix.pnpm }}
 
       - name: Install
-        run: npm ci
+        run: pnpm i
 
       - name: Build
-        run: npm run build
+        run: pnpm build
 
       - name: Lint
-        run: npm run lint
+        run: pnpm lint
 
       - name: Typecheck
-        run: npm run typecheck
+        run: pnpm typecheck

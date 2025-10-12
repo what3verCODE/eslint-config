@@ -2,16 +2,16 @@ import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_YAML } from '../filepaths'
 import { interopDefault } from '../utils'
 
-import type { AllOptions } from '../options'
+import type { AllOptions, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/yaml'
+const NAMESPACE = 'what3vercode/yaml'
 
 export interface OptionsYaml extends AllOptions {}
 
 export async function yaml(
-  { files = [GLOB_YAML], overrides = {} }: OptionsYaml = {},
-  { indent, quotes } = STYLE_DEFAULTS,
+  { files = [GLOB_YAML], overrides = {} }: OptionsYaml,
+  { indent = STYLE_DEFAULTS.indent, quotes = STYLE_DEFAULTS.quotes }: OptionsStyle,
 ): Promise<FlatConfigRecord[]> {
   const [plugin, parser] = await Promise.all([
     interopDefault(import('eslint-plugin-yml')),
@@ -64,6 +64,7 @@ export async function yaml(
         'yaml/no-empty-mapping-value': 'error',
         'yaml/no-trailing-zeros': 'error',
         'yaml/no-multiple-empty-lines': 'error',
+
         ...overrides,
       },
     },

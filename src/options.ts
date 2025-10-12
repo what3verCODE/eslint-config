@@ -1,12 +1,12 @@
 import type {
   OptionsJsonc,
+  OptionsPrettier,
   OptionsTest,
   OptionsToml,
   OptionsTypescript,
   OptionsVue,
 } from './configs'
-import type { FlatConfigRecord } from './types'
-import type { ParserOptions } from '@typescript-eslint/parser'
+import type { FlatConfigRecord, ParserOptions } from './types'
 
 export interface OptionsOverrides {
   overrides?: FlatConfigRecord['rules']
@@ -73,7 +73,7 @@ export interface OptionsConfig extends OptionsProjectType {
   /**
    * Enables test rules.
    *
-   * @default true - vitest
+   * @default false
    */
   test?: boolean | OptionsTest
 
@@ -103,27 +103,29 @@ export interface OptionsConfig extends OptionsProjectType {
 
   /**
    * Enables JSONC support.
+   *
+   * @default false
    */
   jsonc?: boolean | OptionsJsonc
 
   /**
    * Enables YAML support.
    *
-   * @default true
+   * @default false
    */
   yaml?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enables TOML support.
    *
-   * @default true
+   * @default false
    */
   toml?: boolean | OptionsToml
 
   /**
    * Enables linting for Markdown and Markdown code snippets.
    * TODO: update rules
-   * @default true
+   * @default false
    */
   markdown?: boolean | (OptionsOverrides & OptionsFiles)
 
@@ -140,9 +142,9 @@ export interface OptionsConfig extends OptionsProjectType {
   /**
    * Disables certain rules to accommodate prettier.
    *
-   * @default true
+   * @default false
    */
-  formatter?: boolean
+  formatter?: boolean | OptionsPrettier
 
   /**
    * Enables graphql linting.
@@ -150,7 +152,6 @@ export interface OptionsConfig extends OptionsProjectType {
    * Requires installing:
    * - @graphql-eslint/eslint-plugin
    * - eslint-processor-vue-blocks (only if graphql embedded in vue is enabled)
-   
    * @default false
    */
   graphql?: boolean | (OptionsOverrides & OptionsFiles)

@@ -1,21 +1,23 @@
-import exbotanical from './src'
+import defineConfig from './src'
 
-export default exbotanical({
-  markdown: true,
-  jsonc: true,
-  react: true,
-  vue: true,
-  yaml: true,
+export default defineConfig({
+  type: 'app',
   typescript: {
     overrides: {
       'ts/no-non-null-assertion': 'off',
       'ts/no-explicit-any': 'off',
     },
   },
-  toml: true,
+  react: true,
+  vue: true,
   test: true,
+  markdown: true,
+  jsonc: true,
+  yaml: true,
+  toml: true,
   graphql: true,
-  formatter: true,
-  type: 'app',
-  ignores: ['**/*.d.ts', '**/fixtures'],
+  formatter: {
+    type: 'plugin',
+  },
+  ignores: ['**/*.d.ts'],
 })

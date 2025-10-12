@@ -2,10 +2,11 @@ import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_VUE } from '../filepaths'
 import { interopDefault, mergeProcessors } from '../utils'
 
-import type { AllOptions, OptionsHasTypeScript } from '../options'
+import type { AllOptions, OptionsHasTypeScript, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
+import type { Linter } from 'eslint'
 
-const NAMESPACE = 'exbotanical/vue'
+const NAMESPACE = 'what3vercode/vue'
 
 export interface OptionsVue extends AllOptions, OptionsHasTypeScript {
   vueVersion?: 2 | 3
@@ -19,13 +20,31 @@ export async function vue(
     vueVersion = 3,
     graphql = false,
   }: OptionsVue,
-  { indent } = STYLE_DEFAULTS,
+  styleOptions: OptionsStyle,
 ): Promise<FlatConfigRecord[]> {
-  const [pluginVue, parserVue, processorVueBlocks] = await Promise.all([
+  const { indent } = Object.assign(STYLE_DEFAULTS, styleOptions)
+
+  const [pluginVue, parserVue] = await Promise.all([
     interopDefault(import('eslint-plugin-vue')),
     interopDefault(import('vue-eslint-parser')),
-    interopDefault(import('eslint-processor-vue-blocks')),
   ] as const)
+
+  let processor: Linter.Processor = pluginVue.processors['.vue']
+
+  if (graphql) {
+    const processorVueBlocks = await interopDefault(import('eslint-processor-vue-blocks'))
+
+    processor = mergeProcessors([
+      pluginVue.processors['.vue'],
+      processorVueBlocks({
+        blocks: {
+          script: true,
+          scriptSetup: true,
+          customBlocks: true,
+        },
+      }),
+    ])
+  }
 
   return [
     {
@@ -68,19 +87,7 @@ export async function vue(
           sourceType: 'module',
         },
       },
-      processor:
-        graphql === false
-          ? pluginVue.processors['.vue']
-          : mergeProcessors([
-              pluginVue.processors['.vue'],
-              processorVueBlocks({
-                blocks: {
-                  script: true,
-                  scriptSetup: true,
-                  customBlocks: true,
-                },
-              }),
-            ]),
+      processor,
       rules: {
         ...pluginVue.configs.base.rules,
 
@@ -116,7 +123,8 @@ export async function vue(
           },
         ],
         'vue/dot-location': ['error', 'property'],
-        'vue/dot-notation': ['error', { allowKeywords: true }],
+        // Conflict with strict ts rule "noPropertyAccessFromIndexSignature"
+        'vue/dot-notation': ['off'],
         'vue/eqeqeq': ['error', 'smart'],
         'vue/html-indent': ['error', indent],
         'vue/html-quotes': ['error', 'double'],

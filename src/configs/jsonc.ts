@@ -2,19 +2,16 @@ import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_JSON, GLOB_JSON5, GLOB_JSONC } from '../filepaths'
 import { interopDefault } from '../utils'
 
-import type { AllOptions } from '../options'
+import type { AllOptions, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = 'exbotanical/jsonc'
+const NAMESPACE = 'what3vercode/jsonc'
 
 export interface OptionsJsonc extends AllOptions {}
 
 export async function jsonc(
-  {
-    files = [GLOB_JSON, GLOB_JSON5, GLOB_JSONC],
-    overrides = {},
-  }: OptionsJsonc = {},
-  { indent } = STYLE_DEFAULTS,
+  { files = [GLOB_JSON, GLOB_JSON5, GLOB_JSONC], overrides = {} }: OptionsJsonc,
+  { indent = STYLE_DEFAULTS.indent }: OptionsStyle,
 ): Promise<FlatConfigRecord[]> {
   const [plugin, parser] = await Promise.all([
     interopDefault(import('eslint-plugin-jsonc')),
@@ -65,14 +62,8 @@ export async function jsonc(
         'jsonc/comma-dangle': ['error', 'never'],
         'jsonc/comma-style': ['error', 'last'],
         'jsonc/indent': ['error', indent],
-        'jsonc/key-spacing': [
-          'error',
-          { afterColon: true, beforeColon: false },
-        ],
-        'jsonc/object-curly-newline': [
-          'error',
-          { consistent: true, multiline: true },
-        ],
+        'jsonc/key-spacing': ['error', { afterColon: true, beforeColon: false }],
+        'jsonc/object-curly-newline': ['error', { consistent: true, multiline: true }],
         'jsonc/object-curly-spacing': ['error', 'always'],
         'jsonc/object-property-newline': [
           'error',
@@ -80,6 +71,7 @@ export async function jsonc(
         ],
         'jsonc/quote-props': 'error',
         'jsonc/quotes': 'error',
+
         ...overrides,
       },
     },
