@@ -2,7 +2,7 @@ import { STYLE_DEFAULTS } from '../defaults'
 import { GLOB_VUE } from '../filepaths'
 import { interopDefault, mergeProcessors } from '../utils'
 
-import type { AllOptions, OptionsHasTypeScript } from '../options'
+import type { AllOptions, OptionsHasTypeScript, OptionsStyle } from '../options'
 import type { FlatConfigRecord } from '../types'
 
 const NAMESPACE = 'exbotanical/vue'
@@ -19,8 +19,10 @@ export async function vue(
     vueVersion = 3,
     graphql = false,
   }: OptionsVue,
-  { indent } = STYLE_DEFAULTS,
+  optionsStyle: OptionsStyle = {},
 ): Promise<FlatConfigRecord[]> {
+  const { indent } = { ...STYLE_DEFAULTS, ...optionsStyle }
+
   const [pluginVue, parserVue, processorVueBlocks] = await Promise.all([
     interopDefault(import('eslint-plugin-vue')),
     interopDefault(import('vue-eslint-parser')),

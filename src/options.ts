@@ -73,7 +73,7 @@ export interface OptionsConfig extends OptionsProjectType {
   /**
    * Enables test rules.
    *
-   * @default true - vitest
+   * @default false - vitest
    */
   test?: boolean | OptionsTest
 
@@ -109,21 +109,21 @@ export interface OptionsConfig extends OptionsProjectType {
   /**
    * Enables YAML support.
    *
-   * @default true
+   * @default false
    */
   yaml?: boolean | (OptionsOverrides & OptionsFiles)
 
   /**
    * Enables TOML support.
    *
-   * @default true
+   * @default false
    */
   toml?: boolean | OptionsToml
 
   /**
    * Enables linting for Markdown and Markdown code snippets.
    * TODO: update rules
-   * @default true
+   * @default false
    */
   markdown?: boolean | (OptionsOverrides & OptionsFiles)
 
