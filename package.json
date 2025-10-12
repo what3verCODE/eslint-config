@@ -12,10 +12,17 @@
     "eslint-config"
   ],
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    }
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -23,7 +30,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm typegen && tsup --clean --dts",
+    "prebuild": "pnpm typegen",
+    "build": "rslib build",
     "lint": "eslint .",
     "dev": "npx @eslint/config-inspector --config eslint.config.ts",
     "typegen": "tsx scripts/typegen.ts",
@@ -140,6 +148,7 @@
   },
   "devDependencies": {
     "@exbotanical/prettier-config": "^1.0.1",
+    "@rslib/core": "^0.15.0",
     "@total-typescript/ts-reset": "^0.6.1",
     "@tsconfig/strictest": "^2.0.6",
     "@types/eslint-config-prettier": "^6.11.3",
@@ -149,7 +158,6 @@
     "jiti": "^2.4.2",
     "lint-staged": "^15.4.3",
     "simple-git-hooks": "^2.11.1",
-    "tsup": "^8.4.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
   },
