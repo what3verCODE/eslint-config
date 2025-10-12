@@ -1,4 +1,3 @@
-// @ts-expect-error -- no types
 import plugin from 'eslint-plugin-import'
 
 import type { FlatConfigRecord } from '../types'
