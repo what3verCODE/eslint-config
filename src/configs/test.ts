@@ -1,6 +1,3 @@
-// @ts-expect-error no types
-import pluginCypress from 'eslint-plugin-cypress/flat'
-
 import { GLOB_TESTS } from '../filepaths'
 import { interopDefault } from '../utils'
 
@@ -86,6 +83,11 @@ export async function test({
   const extraConfigs: FlatConfigRecord[] = []
 
   if (cypress) {
+    const pluginCypress = await interopDefault(
+      // @ts-expect-error no typings
+      import('eslint-plugin-cypress/flat')
+    );
+
     extraConfigs.push({
       name: `${NAMESPACE}/cypress/rules`,
       ...pluginCypress.configs.recommended,
