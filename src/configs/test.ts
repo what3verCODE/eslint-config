@@ -85,8 +85,8 @@ export async function test({
   if (cypress) {
     const pluginCypress = await interopDefault(
       // @ts-expect-error no typings
-      import('eslint-plugin-cypress/flat')
-    );
+      import('eslint-plugin-cypress/flat'),
+    )
 
     extraConfigs.push({
       name: `${NAMESPACE}/cypress/rules`,

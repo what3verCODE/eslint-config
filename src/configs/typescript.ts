@@ -90,7 +90,8 @@ export async function typescript(
     }
   }
 
-  const tsRecommendedRules = plugin.configs['eslint-recommended']?.overrides?.at(0)?.rules ?? {}
+  const tsRecommendedRules =
+    plugin.configs['eslint-recommended']?.overrides?.at(0)?.rules ?? {}
   const tsStrictRules = plugin.configs['strict']?.rules ?? {}
 
   return [
@@ -101,17 +102,12 @@ export async function typescript(
       },
     },
     makeParser(false, files),
-    ...(isTypeAware
-      ? [makeParser(true, filesTypeAware, ignoresTypeAware)]
-      : []),
+    ...(isTypeAware ? [makeParser(true, filesTypeAware, ignoresTypeAware)] : []),
     {
       name: `${NAMESPACE}/rules`,
       files,
       rules: {
-        ...renameRules(
-          tsRecommendedRules,
-          { '@typescript-eslint': 'ts' },
-        ),
+        ...renameRules(tsRecommendedRules, { '@typescript-eslint': 'ts' }),
         ...renameRules(tsStrictRules, {
           '@typescript-eslint': 'ts',
         }),
@@ -119,10 +115,7 @@ export async function typescript(
         'no-redeclare': ['off'],
         'no-use-before-define': ['off'],
         'no-useless-constructor': ['off'],
-        'ts/ban-ts-comment': [
-          'error',
-          { 'ts-expect-error': 'allow-with-description' },
-        ],
+        'ts/ban-ts-comment': ['error', { 'ts-expect-error': 'allow-with-description' }],
         'ts/consistent-type-definitions': ['error', 'interface'],
         'ts/consistent-type-imports': [
           'error',

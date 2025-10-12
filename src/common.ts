@@ -1,4 +1,4 @@
-import { isPackageExists } from "local-pkg"
+import { isPackageExists } from 'local-pkg'
 
 export const VAR_IGNORE_PATTERN = '^_'
 

@@ -13,7 +13,7 @@ export async function yaml(
   { files = [GLOB_YAML], overrides = {} }: OptionsYaml = {},
   optionsStyle: OptionsStyle = {},
 ): Promise<FlatConfigRecord[]> {
-  const {indent, quotes} = { ...STYLE_DEFAULTS, ...optionsStyle }
+  const { indent, quotes } = { ...STYLE_DEFAULTS, ...optionsStyle }
 
   const [plugin, parser] = await Promise.all([
     interopDefault(import('eslint-plugin-yml')),
