@@ -4,7 +4,7 @@
   "version": "1.1.4",
   "private": false,
   "description": "Fork of Matthew Zito's eslint config",
-  "author": "Matthew Zito <exbotanical@protonmail.com> (https://github.com/exbotanical/)",
+  "author": "Aleksandr Nokhrin <nokhrin.alni@gmail.com> (https://github.com/what3vercode/)",
   "license": "MIT",
   "homepage": "https://github.com/what3vercode/eslint-config",
   "keywords": [
