@@ -1,164 +1,157 @@
-import type {
-  OptionsJsonc,
-  OptionsPrettier,
-  OptionsTest,
-  OptionsToml,
-  OptionsTypescript,
-  OptionsVue,
-} from './configs'
-import type { FlatConfigRecord } from './types'
-import type { ParserOptions } from '@typescript-eslint/parser'
+import type {OptionsJsonc, OptionsPrettier, OptionsTest, OptionsToml, OptionsTypescript, OptionsVue} from './configs';
+import type {FlatConfigRecord} from './types';
+import type {ParserOptions} from '@typescript-eslint/parser';
 
 export interface OptionsOverrides {
-  overrides?: FlatConfigRecord['rules']
+    overrides?: FlatConfigRecord['rules'];
 }
 
 export interface OptionsProjectType {
-  /**
-   * Type of the project. `lib` will enable more strict rules for libraries.
-   * @default 'app'
-   */
-  type?: 'app' | 'lib'
+    /**
+     * Type of the project. `lib` will enable more strict rules for libraries.
+     * @default 'app'
+     */
+    type?: 'app' | 'lib';
 }
 
 export interface OptionsFiles {
-  /**
-   * Overrides the `files` option to provide custom globs.
-   */
-  files?: string[]
+    /**
+     * Overrides the `files` option to provide custom globs.
+     */
+    files?: string[];
 }
 
 export interface OptionsHasTypeScript {
-  typescript?: boolean
+    typescript?: boolean;
 }
 
 export interface OptionsTypeScriptParser {
-  /**
-   * Specifies the tsconfig path. Enables type-aware rules.
-   */
-  tsconfigPath?: string
+    /**
+     * Specifies the tsconfig path. Enables type-aware rules.
+     */
+    tsconfigPath?: string;
 
-  /**
-   * Glob patterns for files that should be type aware.
-   * @default ['**\/*.{ts,tsx}']
-   */
-  filesTypeAware?: string[]
+    /**
+     * Glob patterns for files that should be type aware.
+     * @default ['**\/*.{ts,tsx}']
+     */
+    filesTypeAware?: string[];
 
-  /**
-   * Glob patterns for files that should not be type aware.
-   * @default ['**\/*.md\/**', '**\/*.astro/*.ts']
-   */
-  ignoresTypeAware?: string[]
+    /**
+     * Glob patterns for files that should not be type aware.
+     * @default ['**\/*.md\/**', '**\/*.astro/*.ts']
+     */
+    ignoresTypeAware?: string[];
 
-  /**
-   * Additional parser options for TypeScript.
-   */
-  parserOptions?: Partial<ParserOptions>
+    /**
+     * Additional parser options for TypeScript.
+     */
+    parserOptions?: Partial<ParserOptions>;
 }
 
-export type AllOptions = OptionsOverrides & OptionsFiles & OptionsProjectType
+export type AllOptions = OptionsOverrides & OptionsFiles & OptionsProjectType;
 
 export interface OptionsConfig extends OptionsProjectType {
-  /**
-   * Core ruleset. Cannot be disabled.
-   */
-  javascript?: OptionsOverrides & OptionsFiles
+    /**
+     * Core ruleset. Cannot be disabled.
+     */
+    javascript?: OptionsOverrides & OptionsFiles;
 
-  /**
-   * Enables TypeScript support.
-   *
-   * @default auto-detect based on local dependencies
-   */
-  typescript?: boolean | OptionsTypescript
+    /**
+     * Enables TypeScript support.
+     *
+     * @default auto-detect based on local dependencies
+     */
+    typescript?: boolean | OptionsTypescript;
 
-  /**
-   * Enables test rules.
-   *
-   * @default false - vitest
-   */
-  test?: boolean | OptionsTest
+    /**
+     * Enables test rules.
+     *
+     * @default false - vitest
+     */
+    test?: boolean | OptionsTest;
 
-  /**
-   * Enables Vue rules.
-   *
-   * Requires installing:
-   * - eslint-plugin-vue
-   * - vue-eslint-parser
-   * - eslint-processor-vue-blocks (only if embedded graphql is enabled)
-   *
-   * @default false
-   */
-  vue?: boolean | OptionsVue
+    /**
+     * Enables Vue rules.
+     *
+     * Requires installing:
+     * - eslint-plugin-vue
+     * - vue-eslint-parser
+     * - eslint-processor-vue-blocks (only if embedded graphql is enabled)
+     *
+     * @default false
+     */
+    vue?: boolean | OptionsVue;
 
-  /**
-   * Enables React rules.
-   *
-   * Requires installing:
-   * - @eslint-react/eslint-plugin
-   * - eslint-plugin-react-hooks
-   * - eslint-plugin-react-refresh
-   *
-   * @default false
-   */
-  react?: boolean | (OptionsOverrides & OptionsFiles)
+    /**
+     * Enables React rules.
+     *
+     * Requires installing:
+     * - @eslint-react/eslint-plugin
+     * - eslint-plugin-react-hooks
+     * - eslint-plugin-react-refresh
+     *
+     * @default false
+     */
+    react?: boolean | (OptionsOverrides & OptionsFiles);
 
-  /**
-   * Enables JSONC support.
-   */
-  jsonc?: boolean | OptionsJsonc
+    /**
+     * Enables JSONC support.
+     */
+    jsonc?: boolean | OptionsJsonc;
 
-  /**
-   * Enables YAML support.
-   *
-   * @default false
-   */
-  yaml?: boolean | (OptionsOverrides & OptionsFiles)
+    /**
+     * Enables YAML support.
+     *
+     * @default false
+     */
+    yaml?: boolean | (OptionsOverrides & OptionsFiles);
 
-  /**
-   * Enables TOML support.
-   *
-   * @default false
-   */
-  toml?: boolean | OptionsToml
+    /**
+     * Enables TOML support.
+     *
+     * @default false
+     */
+    toml?: boolean | OptionsToml;
 
-  /**
-   * Enables linting for Markdown and Markdown code snippets.
-   * TODO: update rules
-   * @default false
-   */
-  markdown?: boolean | (OptionsOverrides & OptionsFiles)
+    /**
+     * Enables linting for Markdown and Markdown code snippets.
+     * TODO: update rules
+     * @default false
+     */
+    markdown?: boolean | (OptionsOverrides & OptionsFiles);
 
-  /**
-   * Configurable global ignores.
-   */
-  ignores?: string[]
+    /**
+     * Configurable global ignores.
+     */
+    ignores?: string[];
 
-  /**
-   * Style settings.
-   */
-  style?: OptionsStyle
+    /**
+     * Style settings.
+     */
+    style?: OptionsStyle;
 
-  /**
-   * Disables certain rules to accommodate prettier.
-   *
-   * @default true
-   */
-  formatter?: boolean | OptionsPrettier
+    /**
+     * Disables certain rules to accommodate prettier.
+     *
+     * @default true
+     */
+    formatter?: boolean | OptionsPrettier;
 
-  /**
-   * Enables graphql linting.
-   *
-   * Requires installing:
-   * - @graphql-eslint/eslint-plugin
-   * - eslint-processor-vue-blocks (only if graphql embedded in vue is enabled)
-   * @default false
-   */
-  graphql?: boolean | (OptionsOverrides & OptionsFiles)
+    /**
+     * Enables graphql linting.
+     *
+     * Requires installing:
+     * - @graphql-eslint/eslint-plugin
+     * - eslint-processor-vue-blocks (only if graphql embedded in vue is enabled)
+     * @default false
+     */
+    graphql?: boolean | (OptionsOverrides & OptionsFiles);
 }
 
 export interface OptionsStyle {
-  indent?: number | 'tab'
-  quotes?: 'single' | 'double' | 'backtick'
-  semi?: boolean
-  jsx?: boolean
+    indent?: number | 'tab';
+    quotes?: 'single' | 'double' | 'backtick';
+    semi?: boolean;
+    jsx?: boolean;
 }
