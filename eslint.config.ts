@@ -12,13 +12,12 @@ export default defineConfig({
             'ts/no-explicit-any': 'off',
         },
     },
-  },
-  toml: true,
-  test: true,
-  graphql: true,
-  formatter: {
-    type: 'plugin',
-  },
-  type: 'app',
-  ignores: ['**/*.d.ts', '**/fixtures'],
-})
+    toml: true,
+    test: true,
+    graphql: true,
+    formatter: {
+        type: 'plugin',
+    },
+    type: 'app',
+    ignores: ['**/*.d.ts', '**/fixtures'],
+});

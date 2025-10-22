@@ -41,7 +41,7 @@ export async function defineConfig(
         toml: optionsToml,
         yaml: optionsYaml,
         test: optionsTest,
-        formatter = IS_PRETTIER,
+        formatter: optionsFormatter = IS_PRETTIER,
         typescript: optionsTypescript = IS_TYPESCRIPT,
         style: optionsStyle = STYLE_DEFAULTS,
         react: optionsReact,
@@ -106,9 +106,9 @@ export async function defineConfig(
         configs.push(yaml({...factoryConfig(optionsYaml)}, optionsStyle));
     }
 
-  if (optionsFormatter) {
-    configs.push(prettier({ ...factoryConfig(optionsFormatter) }))
-  }
+    if (optionsFormatter) {
+        configs.push(prettier({...factoryConfig(optionsFormatter)}));
+    }
 
     configs.push(disables(), ignores(optionsIgnore));
 

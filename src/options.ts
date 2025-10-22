@@ -1,19 +1,6 @@
-<<<<<<< HEAD
-import type {
-  OptionsJsonc,
-  OptionsPrettier,
-  OptionsTest,
-  OptionsToml,
-  OptionsTypescript,
-  OptionsVue,
-} from './configs'
-import type { FlatConfigRecord } from './types'
-import type { ParserOptions } from '@typescript-eslint/parser'
-=======
-import type {OptionsJsonc, OptionsTest, OptionsToml, OptionsTypescript, OptionsVue} from './configs';
+import type {OptionsJsonc, OptionsPrettier, OptionsTest, OptionsToml, OptionsTypescript, OptionsVue} from './configs';
 import type {FlatConfigRecord} from './types';
 import type {ParserOptions} from '@typescript-eslint/parser';
->>>>>>> 42f583f (style: format code with prettier)
 
 export interface OptionsOverrides {
     overrides?: FlatConfigRecord['rules'];
@@ -144,12 +131,12 @@ export interface OptionsConfig extends OptionsProjectType {
      */
     style?: OptionsStyle;
 
-  /**
-   * Disables certain rules to accommodate prettier.
-   *
-   * @default true
-   */
-  formatter?: boolean | OptionsPrettier
+    /**
+     * Disables certain rules to accommodate prettier.
+     *
+     * @default true
+     */
+    formatter?: boolean | OptionsPrettier;
 
     /**
      * Enables graphql linting.

@@ -50,10 +50,12 @@
         "@typescript-eslint/parser": "^8.26.0",
         "@vitest/eslint-plugin": "^1.1.36",
         "eslint": "^9.10.0",
+        "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-cypress": "^4.2.0",
         "eslint-plugin-jest": "^28.11.0",
         "eslint-plugin-jsonc": "^2.19.1",
         "eslint-plugin-no-only-tests": "^3.3.0",
+        "eslint-plugin-prettier": "^5.5.4",
         "eslint-plugin-react-hooks": "^5.0.0",
         "eslint-plugin-react-refresh": "^0.4.4",
         "eslint-plugin-tap": "^1.2.1",
@@ -88,6 +90,9 @@
         "@vitest/eslint-plugin": {
             "optional": true
         },
+        "eslint-config-prettier": {
+            "optional": true
+        },
         "eslint-plugin-cypress": {
             "optional": true
         },
@@ -98,6 +103,9 @@
             "optional": true
         },
         "eslint-plugin-no-only-tests": {
+            "optional": true
+        },
+        "eslint-plugin-prettier": {
             "optional": true
         },
         "eslint-plugin-react-hooks": {
