@@ -1,11 +1,11 @@
-import { isPackageExists } from 'local-pkg'
+import {isPackageExists} from 'local-pkg';
 
-import pkg from '../package.json'
+import pkg from '../package.json';
 
-export const VAR_IGNORE_PATTERN = '^_'
+export const VAR_IGNORE_PATTERN = '^_';
 
-export const IS_TYPESCRIPT = isPackageExists('typescript')
+export const IS_TYPESCRIPT = isPackageExists('typescript');
 
-export const IS_PRETTIER = isPackageExists('prettier')
+export const IS_PRETTIER = isPackageExists('prettier');
 
-export const NAMESPACE_PREFIX = pkg.name
+export const NAMESPACE_PREFIX = pkg.name;

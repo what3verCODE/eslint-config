@@ -1,39 +1,36 @@
-import { configs } from 'eslint-plugin-regexp'
+import {configs} from 'eslint-plugin-regexp';
 
-import { NAMESPACE_PREFIX } from '../common'
+import {NAMESPACE_PREFIX} from '../common';
 
-import type { AllOptions } from '../options'
-import type { FlatConfigRecord } from '../types'
+import type {AllOptions} from '../options';
+import type {FlatConfigRecord} from '../types';
 
-const NAMESPACE = `${NAMESPACE_PREFIX}/regexpr`
+const NAMESPACE = `${NAMESPACE_PREFIX}/regexpr`;
 
 export interface OptionsRegExpr extends AllOptions {
-  level?: 'error' | 'warn'
+    level?: 'error' | 'warn';
 }
-export async function regexpr({
-  level = 'error',
-  overrides = {},
-}: OptionsRegExpr = {}): Promise<FlatConfigRecord[]> {
-  const config = configs['flat/recommended']
+export async function regexpr({level = 'error', overrides = {}}: OptionsRegExpr = {}): Promise<FlatConfigRecord[]> {
+    const config = configs['flat/recommended'];
 
-  const rules = {
-    ...config.rules,
-  }
+    const rules = {
+        ...config.rules,
+    };
 
-  if (level === 'warn') {
-    for (const key in rules) {
-      if (rules[key] === 'error') rules[key] = 'warn'
+    if (level === 'warn') {
+        for (const key in rules) {
+            if (rules[key] === 'error') rules[key] = 'warn';
+        }
     }
-  }
 
-  return [
-    {
-      ...config,
-      name: `${NAMESPACE}/rules`,
-      rules: {
-        ...rules,
-        ...overrides,
-      },
-    },
-  ]
+    return [
+        {
+            ...config,
+            name: `${NAMESPACE}/rules`,
+            rules: {
+                ...rules,
+                ...overrides,
+            },
+        },
+    ];
 }

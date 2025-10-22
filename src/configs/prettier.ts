@@ -4,7 +4,7 @@ import { interopDefault } from '../utils'
 import type { OptionsOverrides } from '../options'
 import type { FlatConfigRecord } from '../types'
 
-const NAMESPACE = `${NAMESPACE_PREFIX}/prettier`
+const NAMESPACE = `${NAMESPACE_PREFIX}/prettier`;
 
 export interface OptionsPrettier extends OptionsOverrides {
   type?: 'config' | 'plugin'

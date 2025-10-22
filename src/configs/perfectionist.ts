@@ -1,46 +1,46 @@
-import pluginPerfectionist from 'eslint-plugin-perfectionist'
+import pluginPerfectionist from 'eslint-plugin-perfectionist';
 
-import { NAMESPACE_PREFIX } from '../common'
+import {NAMESPACE_PREFIX} from '../common';
 
-import type { FlatConfigRecord } from '../types'
+import type {FlatConfigRecord} from '../types';
 
-const NAMESPACE = `${NAMESPACE_PREFIX}/perfectionist`
+const NAMESPACE = `${NAMESPACE_PREFIX}/perfectionist`;
 
 export async function perfectionist(): Promise<FlatConfigRecord[]> {
-  return [
-    {
-      name: `${NAMESPACE}/setup`,
-      plugins: {
-        perfectionist: pluginPerfectionist,
-      },
-      rules: {
-        'perfectionist/sort-exports': ['error', { order: 'asc', type: 'natural' }],
-        // 'perfectionist/sort-imports': [
-        //   'error',
-        //   {
-        //     groups: [
-        //       'type',
-        //       ['parent-type', 'sibling-type', 'index-type', 'internal-type'],
+    return [
+        {
+            name: `${NAMESPACE}/setup`,
+            plugins: {
+                perfectionist: pluginPerfectionist,
+            },
+            rules: {
+                'perfectionist/sort-exports': ['error', {order: 'asc', type: 'natural'}],
+                // 'perfectionist/sort-imports': [
+                //   'error',
+                //   {
+                //     groups: [
+                //       'type',
+                //       ['parent-type', 'sibling-type', 'index-type', 'internal-type'],
 
-        //       'builtin',
-        //       'external',
-        //       'internal',
-        //       ['parent', 'sibling', 'index'],
-        //       'side-effect',
-        //       'object',
-        //       'unknown',
-        //     ],
-        //     newlinesBetween: 'ignore',
-        //     order: 'asc',
-        //     type: 'natural',
-        //   },
-        // ],
-        'perfectionist/sort-named-exports': ['error', { order: 'asc', type: 'natural' }],
-        // 'perfectionist/sort-named-imports': [
-        //   'error',
-        //   { order: 'asc', type: 'natural' },
-        // ],
-      },
-    },
-  ]
+                //       'builtin',
+                //       'external',
+                //       'internal',
+                //       ['parent', 'sibling', 'index'],
+                //       'side-effect',
+                //       'object',
+                //       'unknown',
+                //     ],
+                //     newlinesBetween: 'ignore',
+                //     order: 'asc',
+                //     type: 'natural',
+                //   },
+                // ],
+                'perfectionist/sort-named-exports': ['error', {order: 'asc', type: 'natural'}],
+                // 'perfectionist/sort-named-imports': [
+                //   'error',
+                //   { order: 'asc', type: 'natural' },
+                // ],
+            },
+        },
+    ];
 }

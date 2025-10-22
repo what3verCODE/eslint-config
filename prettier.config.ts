@@ -1,13 +1,3 @@
-import type { Options } from 'prettier'
+import {defineConfig} from '@what3vercode/prettier-config';
 
-export default {
-  useTabs: false,
-  singleQuote: true,
-  quoteProps: 'consistent',
-  trailingComma: 'all',
-  arrowParens: 'avoid',
-  semi: false,
-  printWidth: 90,
-  bracketSpacing: true,
-  endOfLine: 'lf',
-} satisfies Options
+export default defineConfig({});

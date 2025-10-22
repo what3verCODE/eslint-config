@@ -1,15 +1,16 @@
-import { defineConfig } from './src'
+import {defineConfig} from './src';
 
 export default defineConfig({
-  markdown: true,
-  jsonc: true,
-  react: true,
-  vue: true,
-  yaml: true,
-  typescript: {
-    overrides: {
-      'ts/no-non-null-assertion': 'off',
-      'ts/no-explicit-any': 'off',
+    markdown: true,
+    jsonc: true,
+    react: true,
+    vue: true,
+    yaml: true,
+    typescript: {
+        overrides: {
+            'ts/no-non-null-assertion': 'off',
+            'ts/no-explicit-any': 'off',
+        },
     },
   },
   toml: true,

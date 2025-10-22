@@ -1,104 +1,97 @@
-import { fileURLToPath } from 'node:url'
+import {fileURLToPath} from 'node:url';
 
-import { isPackageExists } from 'local-pkg'
+import {isPackageExists} from 'local-pkg';
 
-import type { Linter } from 'eslint'
+import type {Linter} from 'eslint';
 
 // See: https://github.com/so1ve/eslint-parser-plain
 export const parserPlain = {
-  meta: {
-    name: 'parser-plain',
-  },
-  parseForESLint: (code: string) => ({
-    ast: {
-      body: [],
-      comments: [],
-      loc: { end: code.length, start: 0 },
-      range: [0, code.length],
-      tokens: [],
-      type: 'Program',
+    meta: {
+        name: 'parser-plain',
     },
-    scopeManager: null,
-    services: { isPlain: true },
-    visitorKeys: {
-      Program: [],
-    },
-  }),
-}
+    parseForESLint: (code: string) => ({
+        ast: {
+            body: [],
+            comments: [],
+            loc: {end: code.length, start: 0},
+            range: [0, code.length],
+            tokens: [],
+            type: 'Program',
+        },
+        scopeManager: null,
+        services: {isPlain: true},
+        visitorKeys: {
+            Program: [],
+        },
+    }),
+};
 
-export async function interopDefault<T>(
-  module: T | Promise<T>,
-): Promise<T extends { default: infer U } ? U : T> {
-  const resolved = await module
-  return (resolved as any).default || resolved
+export async function interopDefault<T>(module: T | Promise<T>): Promise<T extends {default: infer U} ? U : T> {
+    const resolved = await module;
+    return (resolved as any).default || resolved;
 }
 
 /**
  * Renames plugin prefixes in a given rules object.
  */
-export function renameRules(
-  rules: Record<string, any>,
-  map: Record<string, string>,
-): Record<string, any> {
-  return Object.fromEntries(
-    Object.entries(rules).map(([key, value]) => {
-      for (const [from, to] of Object.entries(map)) {
-        if (key.startsWith(`${from}/`)) return [to + key.slice(from.length), value]
-      }
-      return [key, value]
-    }),
-  )
+export function renameRules(rules: Record<string, any>, map: Record<string, string>): Record<string, any> {
+    return Object.fromEntries(
+        Object.entries(rules).map(([key, value]) => {
+            for (const [from, to] of Object.entries(map)) {
+                if (key.startsWith(`${from}/`)) return [to + key.slice(from.length), value];
+            }
+            return [key, value];
+        })
+    );
 }
 
 export function mergeProcessors(processors: Linter.Processor[]): Linter.Processor {
-  const cache = new Map<string, number[]>()
+    const cache = new Map<string, number[]>();
 
-  return {
-    meta: {
-      name: `merged-processor:${processors
-        .map(processor => processor.meta?.name || 'unknown')
-        .join('+')}`,
-    },
-    supportsAutofix: true,
-    preprocess(text, filename) {
-      const counts: number[] = []
-      cache.set(filename, counts)
-      return processors.flatMap(processor => {
-        const result = processor.preprocess?.(text, filename) || []
-        counts.push(result.length)
-        return result
-      })
-    },
-    postprocess(messages, filename) {
-      const counts = cache.get(filename)!
-      cache.delete(filename)
-      let index = 0
-      return processors.flatMap((processor, index_) => {
-        const countsValue = counts[index_] ?? 0
+    return {
+        meta: {
+            name: `merged-processor:${processors.map(processor => processor.meta?.name || 'unknown').join('+')}`,
+        },
+        supportsAutofix: true,
+        preprocess(text, filename) {
+            const counts: number[] = [];
+            cache.set(filename, counts);
+            return processors.flatMap(processor => {
+                const result = processor.preprocess?.(text, filename) || [];
+                counts.push(result.length);
+                return result;
+            });
+        },
+        postprocess(messages, filename) {
+            const counts = cache.get(filename)!;
+            cache.delete(filename);
+            let index = 0;
+            return processors.flatMap((processor, index_) => {
+                const countsValue = counts[index_] ?? 0;
 
-        const msgs = messages.slice(index, index + countsValue)
+                const msgs = messages.slice(index, index + countsValue);
 
-        index += countsValue
+                index += countsValue;
 
-        return processor.postprocess?.(msgs, filename) || []
-      })
-    },
-  }
+                return processor.postprocess?.(msgs, filename) || [];
+            });
+        },
+    };
 }
 
 export const processorPassThrough: Linter.Processor = {
-  meta: {
-    name: 'pass-through',
-  },
-  preprocess(text) {
-    return [text]
-  },
-  postprocess(messages) {
-    return messages.at(0) ?? []
-  },
-}
+    meta: {
+        name: 'pass-through',
+    },
+    preprocess(text) {
+        return [text];
+    },
+    postprocess(messages) {
+        return messages.at(0) ?? [];
+    },
+};
 
-const scopeUrl = fileURLToPath(new URL('.', import.meta.url))
+const scopeUrl = fileURLToPath(new URL('.', import.meta.url));
 export function isPackageInScope(name: string): boolean {
-  return isPackageExists(name, { paths: [scopeUrl] })
+    return isPackageExists(name, {paths: [scopeUrl]});
 }

@@ -1,5 +1,5 @@
-export { defineConfig } from './factory'
+export {defineConfig} from './factory';
 
-export * from './filepaths'
-export * from './options'
-export * from './types'
+export * from './filepaths';
+export * from './options';
+export * from './types';
